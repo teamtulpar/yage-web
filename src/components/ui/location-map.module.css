@@ -1,0 +1,63 @@
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid #486585;
+  border-radius: .85rem;
+  background: #102640;
+  color: #eaf4ff;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.pin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .55rem;
+  color: #b4dcfb;
+  background: #25486d;
+}
+
+.heading address {
+  font-style: normal;
+}
+
+.heading address > * {
+  display: block;
+}
+
+.heading address span {
+  margin-top: .2rem;
+  color: #b6c8e2;
+  font-size: .85rem;
+}
+
+.link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .6rem .75rem;
+  border-radius: .4rem;
+  background: #c2e4ff;
+  color: #102741;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.link:hover {
+  background: #e0f2ff;
+}
+
+.link:focus-visible {
+  outline: 2px solid #163558;
+  outline-offset: -4px;
+}

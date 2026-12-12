@@ -8,6 +8,7 @@ import EventCard from "@/src/components/main/EventCard";
 import AetherHero from "@/src/components/main/AetherHero";
 import PersonCard from "@/src/components/main/PersonCard";
 import CtaLink from "@/src/components/main/CtaLink";
+import ConferenceHero from "@/src/components/main/ConferenceHero";
 
 import { events, activities, teamMembers, showcaseImages, sponsors } from "@/src/data/siteData";
 
@@ -17,6 +18,7 @@ export default function Home() {
   return (
       <main className="flex flex-col min-h-screen">
         <AetherHero />
+        <ConferenceHero />
 
         <div className="bg-brand-surface-dark">
 
