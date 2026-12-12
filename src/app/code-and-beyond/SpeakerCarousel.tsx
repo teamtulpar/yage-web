@@ -23,18 +23,18 @@ export default function SpeakerCarousel() {
   return (
     <ProfileCardTestimonialCarousel
       profiles={profiles}
-      renderActions={({ id, name, session }) => (
-        <>
-          <a className={`${styles.textLink} ${styles.sessionLink}`} href={`#oturum-${session.replace(".", "")}`}>
-            Oturum · {session}
-          </a>
-          <QuestionForm
-            speakerId={id}
-            name={name}
-            draft={drafts[id] ?? ""}
-            onDraftChange={(draft) => setDrafts((current) => ({ ...current, [id]: draft }))}
-          />
-        </>
+      renderSessionLink={({ session }) => (
+        <a className={`${styles.textLink} ${styles.sessionLink}`} href={`#oturum-${session.replace(".", "")}`}>
+          Oturum · {session}
+        </a>
+      )}
+      renderActions={({ id, name }) => (
+        <QuestionForm
+          speakerId={id}
+          name={name}
+          draft={drafts[id] ?? ""}
+          onDraftChange={(draft) => setDrafts((current) => ({ ...current, [id]: draft }))}
+        />
       )}
     />
   );

@@ -1,9 +1,11 @@
 .page {
-  --ink: #f1f6ff;
-  --muted: #b6c8e2;
+  --ink: #fafafa;
+  --muted: #c4d0df;
   --accent: #b4dcfb;
-  --line: #365279;
-  --surface: #122747dc;
+  --line: #bdcde335;
+  --card-border: #bdcde366;
+  --surface: #1c293e;
+  --surface-hover: #bed2ee1a;
   isolation: isolate;
   position: relative;
   background: #0e1f38;
@@ -66,6 +68,39 @@
   color: var(--accent);
 }
 
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 22rem);
+  margin-block: 0 1.5rem;
+  padding-block: .8rem;
+  border-block: 1px solid var(--line);
+  text-align: center;
+}
+
+.countdown > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .2rem;
+}
+
+.countdown > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+
+.countdown dt {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.countdown dd {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .cube {
   width: min(100%, 29rem);
   justify-self: center;
@@ -75,7 +110,7 @@
 .poster {
   width: min(100%, 26rem);
   height: auto;
-  outline: 1px solid #6c8ba9;
+  outline: 1px solid var(--line);
 }
 
 .actions {
@@ -96,13 +131,13 @@
 
 .primaryLink {
   padding: .8rem 1rem;
-  border-radius: .25rem;
-  background: var(--accent);
-  color: #10243c;
+  border: 1px solid var(--card-border);
+  border-radius: .45rem;
+  color: var(--ink);
 }
 
 .primaryLink:hover {
-  background: #d4ebff;
+  background: var(--surface-hover);
 }
 
 .textLink {
@@ -113,7 +148,6 @@
   text-decoration: underline;
 }
 
-.question summary:focus-visible,
 .primaryLink:focus-visible,
 .textLink:focus-visible {
   outline: 2px solid var(--ink);
@@ -132,7 +166,6 @@
   letter-spacing: -.045em;
 }
 
-.note,
 .visit p {
   color: var(--muted);
 }
@@ -144,19 +177,15 @@
 
 .question {
   margin-top: 1rem;
-  border-top: 1px solid var(--line);
-  padding-top: .25rem;
 }
 
 .question summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .8rem;
   min-height: 2.75rem;
+  padding: .55rem .85rem;
+  border-color: var(--accent);
   color: var(--accent);
   cursor: pointer;
-  font-weight: 700;
+  font-size: .9rem;
   list-style: none;
 }
 
@@ -164,27 +193,29 @@
   display: none;
 }
 
-.question summary:hover {
-  color: var(--ink);
-}
-
-.question[open] summary svg {
-  transform: rotate(180deg);
+.question[open] summary {
+  background: var(--surface-hover);
 }
 
 .question form {
   display: grid;
   gap: .75rem;
   margin-top: .85rem;
+  text-align: start;
+}
+
+.question label,
+.question textarea {
+  color: inherit;
+}
+
+.question textarea {
+  background: #131e30;
+  border-color: var(--card-border);
 }
 
 .question button {
   cursor: pointer;
-  color: var(--question-submit-text, #10243c);
-}
-
-.question button:hover {
-  background: var(--question-submit-hover, #d4ebff);
 }
 
 .question button:disabled {
@@ -206,52 +237,102 @@
 
 .details {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .46fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
   align-items: start;
   padding-top: clamp(1rem, 5vw, 3.5rem);
 }
 
-.schedule li {
+.schedule {
   display: grid;
-  grid-template-columns: 4.4rem minmax(0, 1fr);
-  gap: clamp(.5rem, 3vw, 1.3rem);
-  align-items: baseline;
-  padding: .9rem .4rem;
-  border-top: 1px solid var(--line);
+  gap: .45rem;
+}
+
+.scheduleEntry,
+.featuredSession {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: .9rem;
+  align-items: center;
+  padding: .75rem clamp(.7rem, 2vw, 1.15rem);
   scroll-margin-top: 6rem;
 }
 
+.scheduleEntry {
+  border-block-end: 1px solid var(--line);
+}
+
+.featuredSession {
+  grid-template-columns: 4.25rem minmax(0, 1fr) clamp(5rem, 12vw, 7.4rem);
+  gap: .9rem;
+  min-height: 6.1rem;
+  border: 1px solid var(--card-border);
+  border-radius: .6rem;
+  background: #d5e4ff09;
+}
+
 .schedule li:target {
-  border-top-color: var(--accent);
-  background: var(--surface);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.schedule li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.schedule time {
-  color: var(--accent);
+.scheduleTimes {
+  display: grid;
+  gap: .14rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: 1.1rem;
+  line-height: 1.1;
 }
 
-.schedule h3 {
+.scheduleTimes > time {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.scheduleTimes span {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.scheduleEntry h3 {
+  font-weight: 700;
+}
+
+.scheduleEntry p {
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .87rem;
+}
+
+.featuredSession .scheduleContent {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: .85rem;
+}
+
+.featuredSession h3 {
   color: var(--muted);
   font-size: .82rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.schedule p {
-  margin-top: .15rem;
-  font-size: clamp(1rem, 2.2vw, 1.16rem);
-  font-weight: 650;
+.featuredSession p {
+  margin-top: .25rem;
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  line-height: 1.25;
+  font-weight: 750;
 }
 
-.note {
-  margin-top: 1.15rem;
+.sessionLogo {
+  position: relative;
+  height: 3.6rem;
+  overflow: hidden;
+  border-radius: .4rem;
+  background: #fff;
+}
+
+.sessionLogo img {
+  padding: .4rem .5rem;
+  object-fit: contain;
 }
 
 .visit {
@@ -306,13 +387,18 @@
   font-size: .85rem;
 }
 
+@media (max-width: 51rem) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 39rem) {
   .shell {
     width: calc(100% - 2.5rem);
   }
 
-  .heroInner,
-  .details {
+  .heroInner {
     grid-template-columns: 1fr;
   }
 
@@ -334,5 +420,24 @@
 
   .sponsors li:nth-child(n + 3) {
     border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 27rem) {
+  .featuredSession {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: .45rem .65rem;
+  }
+
+  .scheduleEntry {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: .65rem;
+  }
+
+  .sessionLogo {
+    grid-column: 2;
+    width: 5rem;
+    height: 2.6rem;
+    margin-inline-start: .85rem;
   }
 }

@@ -19,6 +19,7 @@ export interface CarouselProfile {
 
 interface ProfileCardTestimonialCarouselProps {
   profiles: CarouselProfile[];
+  renderSessionLink: (profile: CarouselProfile) => ReactNode;
   renderActions: (profile: CarouselProfile) => ReactNode;
 }
 
@@ -30,7 +31,7 @@ function subscribeToMotion(callback: () => void) {
   return () => query.removeEventListener("change", callback);
 }
 
-export function ProfileCardTestimonialCarousel({ profiles, renderActions }: ProfileCardTestimonialCarouselProps) {
+export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, renderActions }: ProfileCardTestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [rotation, setRotation] = useState<boolean | null>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -94,10 +95,13 @@ export function ProfileCardTestimonialCarousel({ profiles, renderActions }: Prof
                 />
               ) : <span aria-hidden="true">{current.initials}</span>}
             </div>
-            <div className={styles.panel}>
-              <h3>{current.name}</h3>
-              <p className={styles.title}>{current.title}</p>
-              {current.description && <p className={styles.bio}>{current.description}</p>}
+            <div className={styles.profileDetails}>
+              <div className={styles.panel}>
+                <h3>{current.name}</h3>
+                <p className={styles.title}>{current.title}</p>
+                {current.description && <p className={styles.bio}>{current.description}</p>}
+                {renderSessionLink(current)}
+              </div>
               {renderActions(current)}
             </div>
             <div className={styles.timeline}>

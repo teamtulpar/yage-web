@@ -3,6 +3,8 @@ import Image from "next/image";
 import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import BlueprintGradientMesh from "@/src/components/ui/blueprint-gradient-mesh";
 import { LocationMap } from "@/src/components/ui/location-map";
+import { conferenceStart } from "@/src/data/conference";
+import ConferenceCountdown from "./ConferenceCountdown";
 import ConferenceCube from "./ConferenceCube";
 import { rowdies } from "./font";
 import SpeakerCarousel from "./SpeakerCarousel";
@@ -30,12 +32,40 @@ export const metadata: Metadata = {
   },
 };
 
-const schedule = [
-  { time: "10.00", label: "Açılış konuşmaları", detail: "Adem Tekerek ve O. Ayhan Erdem" },
-  { time: "10.30", label: "1. oturum", detail: "Önder Demir" },
-  { time: "11.30", label: "2. oturum", detail: "Çağrı Çelik" },
-  { time: "12.15", label: "Öğle arası", detail: "Pizza servisi" },
-  { time: "13.35", label: "3. oturum", detail: "Talha Günay ve Metehan Uluocak" },
+interface ScheduleEntry {
+  start: string;
+  end: string;
+  label: string;
+  detail?: string;
+  organization?: { name: string; logo: string };
+}
+
+const schedule: ScheduleEntry[] = [
+  { start: "10:00", end: "10:20", label: "Açılış konuşmaları", detail: "Doç. Dr. Adem Tekerek ve Prof. Dr. O. Ayhan Erdem" },
+  {
+    start: "10:30",
+    end: "11:15",
+    label: "1. Oturum",
+    detail: "Önder Demir",
+    organization: { name: "Bilgi Teknolojileri ve İletişim Kurumu", logo: "btk.png" },
+  },
+  {
+    start: "11:30",
+    end: "12:15",
+    label: "2. Oturum",
+    detail: "Çağrı Çelik",
+    organization: { name: "AgeSA", logo: "agesa.png" },
+  },
+  { start: "12:15", end: "13:30", label: "Öğle arası", detail: "Pizza servisi" },
+  {
+    start: "13:35",
+    end: "14:35",
+    label: "3. Oturum",
+    detail: "Talha Günay ve Metehan Uluocak",
+    organization: { name: "ASELSAN", logo: "aselsan-mavi.svg" },
+  },
+  { start: "14:50", end: "15:10", label: "Ödüllü Kahoot ve kapanış" },
+  { start: "15:10", end: "16:30", label: "Fuaye sohbeti" },
 ];
 
 const sponsors = [
@@ -57,13 +87,14 @@ export default function CodeAndBeyondPage() {
             <div className={styles.facts}>
               <div>
                 <CalendarDays size={20} aria-hidden="true" />
-                <p><time dateTime="2026-12-15T10:00:00+03:00">15 Aralık 2026 Salı · 10.00</time></p>
+                <p><time dateTime={conferenceStart}>15 Aralık 2026 Salı · 10.00</time></p>
               </div>
               <div>
                 <MapPin size={20} aria-hidden="true" />
                 <p>Gazi Üniversitesi, Teknoloji Fakültesi<br />A Blok 100. Yıl Salonu</p>
               </div>
             </div>
+            <ConferenceCountdown />
             <div className={styles.actions}>
               <a className={styles.primaryLink} href="#program">Programı incele <ArrowDown size={18} aria-hidden="true" /></a>
               <a className={styles.textLink} href="#konusmacilar">Konuşmacılar</a>
@@ -94,14 +125,29 @@ export default function CodeAndBeyondPage() {
         <div>
           <h2 id="program-baslik">Program akışı</h2>
           <ol className={styles.schedule}>
-            {schedule.map(({ time, label, detail }) => (
-              <li key={time} id={`oturum-${time.replace(".", "")}`}>
-                <time dateTime={time.replace(".", ":")}>{time}</time>
-                <div><h3>{label}</h3><p>{detail}</p></div>
+            {schedule.map(({ start, end, label, detail, organization }) => (
+              <li key={start} id={`oturum-${start.replace(":", "")}`} className={organization ? styles.featuredSession : styles.scheduleEntry}>
+                <div className={styles.scheduleTimes}>
+                  <time dateTime={start}>{start}</time>
+                  <span>– <time dateTime={end}>{end}</time></span>
+                </div>
+                <div className={styles.scheduleContent}>
+                  <h3>{label}</h3>
+                  {detail && <p>{detail}</p>}
+                </div>
+                {organization && (
+                  <div className={styles.sessionLogo}>
+                    <Image
+                      src={`/images/etkinlikler/code-and-beyond/${organization.logo}`}
+                      alt={organization.name}
+                      fill
+                      sizes="(max-width: 27rem) 80px, 120px"
+                    />
+                  </div>
+                )}
               </li>
             ))}
           </ol>
-          <p className={styles.note}>Son oturumun ardından <strong>ödüllü Kahoot</strong>, kapanış ve fuaye sohbeti.</p>
         </div>
 
         <aside className={styles.visit} id="katilim" aria-labelledby="katilim-baslik">

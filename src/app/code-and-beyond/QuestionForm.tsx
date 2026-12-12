@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { ChevronDown } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { Textarea } from "@/src/components/main/FormElements";
 import { conferenceQuestionMaxLength } from "@/src/data/conference";
 import styles from "./page.module.css";
@@ -55,8 +55,9 @@ export default function QuestionForm({ speakerId, name, draft, onDraftChange }: 
 
   return (
     <details className={styles.question}>
-      <summary aria-label={`${name} adlı konuşmacıya soru bırak`}>
-        Soru bırak <ChevronDown size={17} aria-hidden="true" />
+      <summary className={styles.primaryLink} aria-label={`Soru sor: ${name}`}>
+        <MessageSquare size={17} aria-hidden="true" />
+        Soru sor
       </summary>
       <form onSubmit={submitQuestion}>
         <Textarea

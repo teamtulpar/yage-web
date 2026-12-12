@@ -1,4 +1,5 @@
 export const conferenceQuestionMaxLength = 500;
+export const conferenceStart = "2026-12-15T10:00:00+03:00";
 
 interface ConferenceSpeaker {
   id: string;

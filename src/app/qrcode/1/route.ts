@@ -1,10 +1,8 @@
-import { siteConfig } from "../../../data/config";
-
 export function GET() {
     return new Response(null, {
         status: 302,
         headers: {
-            Location: siteConfig.social.instagram,
+            Location: "/code-and-beyond",
             "Cache-Control": "no-store",
         },
     });

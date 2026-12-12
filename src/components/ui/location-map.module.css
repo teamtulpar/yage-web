@@ -1,11 +1,9 @@
 .card {
   display: grid;
   gap: 1rem;
-  padding: 1.2rem;
-  border: 1px solid #486585;
-  border-radius: .85rem;
-  background: #102640;
-  color: #eaf4ff;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .heading {
@@ -20,9 +18,7 @@
   place-items: center;
   width: 2.65rem;
   height: 2.65rem;
-  border-radius: .55rem;
-  color: #b4dcfb;
-  background: #25486d;
+  color: var(--accent);
 }
 
 .heading address {
@@ -35,7 +31,7 @@
 
 .heading address span {
   margin-top: .2rem;
-  color: #b6c8e2;
+  color: var(--muted);
   font-size: .85rem;
 }
 
@@ -47,17 +43,17 @@
   min-height: 2.75rem;
   padding: .6rem .75rem;
   border-radius: .4rem;
-  background: #c2e4ff;
-  color: #102741;
+  border: 1px solid var(--line);
+  color: var(--ink);
   font-size: .88rem;
   font-weight: 700;
 }
 
 .link:hover {
-  background: #e0f2ff;
+  background: var(--surface-hover);
 }
 
 .link:focus-visible {
-  outline: 2px solid #163558;
+  outline: 2px solid var(--ink);
   outline-offset: -4px;
 }

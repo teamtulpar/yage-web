@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="23a9c80f-c04b-4ada-aea5-ae6b6b1fb132" name="Changes" comment="QR Code">
-      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+    <list default="true" id="23a9c80f-c04b-4ada-aea5-ae6b6b1fb132" name="Changes" comment="feat: add codeandbeyond page">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/QuestionForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/QuestionForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/SpeakerCarousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/SpeakerCarousel.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/page.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/page.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/ConferenceHero.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/ConferenceHero.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/location-map.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/location-map.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/conference.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/conference.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +112,7 @@
       <workItem from="1792354824749" duration="163000" />
       <workItem from="1792437169093" duration="44000" />
       <workItem from="1796930990341" duration="855000" />
-      <workItem from="1797098837396" duration="2177000" />
+      <workItem from="1797098837396" duration="4348000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -233,7 +242,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796931427710</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="feat: add codeandbeyond page">
+      <option name="closed" value="true" />
+      <created>1797103318522</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1797103318522</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -248,6 +265,7 @@
     <MESSAGE value="fix(katil): text" />
     <MESSAGE value="commit" />
     <MESSAGE value="QR Code" />
-    <option name="LAST_COMMIT_MESSAGE" value="QR Code" />
+    <MESSAGE value="feat: add codeandbeyond page" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add codeandbeyond page" />
   </component>
 </project>
