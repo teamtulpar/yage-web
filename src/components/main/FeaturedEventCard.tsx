@@ -7,7 +7,7 @@ import EventCoverPlaceholder from "./EventCoverPlaceholder";
 export default function FeaturedEventCard({ event }: { event: CommunityEvent }) {
     return (
         <Link
-            href={`/etkinlikler/${event.slug}`}
+            href={event.href ?? `/etkinlikler/${event.slug}`}
             className="group flex flex-col md:grid md:grid-cols-12 bg-brand-surface rounded-xl overflow-hidden border border-brand-text/5 hover:border-brand-text/20 transition-all duration-300 relative h-full focus:outline-none focus:ring-2 focus:ring-brand-primary/50"
         >
             {/* Büyük Fotoğraf Alanı (Mobilde aspect-16/10, masaüstünde sol 6 kolon) */}
@@ -20,7 +20,7 @@ export default function FeaturedEventCard({ event }: { event: CommunityEvent }) 
                         priority
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
                         style={{ objectPosition: event.imagePosition }}
-                        className="object-cover motion-safe:transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
+                        className={event.imageKind === "poster" ? "object-contain" : "object-cover motion-safe:transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"}
                     />
                 ) : (
                     <EventCoverPlaceholder />

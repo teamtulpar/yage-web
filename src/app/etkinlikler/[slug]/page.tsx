@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import { pageMetadata } from "@/src/lib/page-metadata";
 import Link from "next/link";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
 
   if (!event) return { title: "Etkinlik Bulunamadı" };
 
-  return pageMetadata("/etkinlikler/" + event.slug, event.title, event.summary, event.image);
+  return pageMetadata(event.href ?? "/etkinlikler/" + event.slug, event.title, event.summary, event.image);
 }
 
 export default async function EventDetail({ params }: Props) {
@@ -34,6 +34,7 @@ export default async function EventDetail({ params }: Props) {
   if (!event) {
     notFound();
   }
+  if (event.href) permanentRedirect(event.href);
 
   const galleryPhotos = event.gallery?.filter((src) => src !== null) ?? [];
 
@@ -58,9 +59,9 @@ export default async function EventDetail({ params }: Props) {
               <span className="flex items-center gap-1.5 bg-brand-surface px-3 py-1.5 rounded-sm border border-brand-text/5">
               <Calendar size={14} /> {event.date}
             </span>
-              <span className="flex items-center gap-1.5 bg-brand-surface px-3 py-1.5 rounded-sm border border-brand-text/5">
+              {event.location && <span className="flex items-center gap-1.5 bg-brand-surface px-3 py-1.5 rounded-sm border border-brand-text/5">
               <MapPin size={14} /> {event.location}
-            </span>
+            </span>}
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-text tracking-tight mb-8 leading-tight">
@@ -69,7 +70,7 @@ export default async function EventDetail({ params }: Props) {
           </ScrollReveal>
 
           <ScrollReveal delay={200}>
-            <div className="relative w-full aspect-video rounded-sm overflow-hidden mb-12 bg-brand-surface-dark border border-brand-text/5">
+            <div className={`relative w-full rounded-sm overflow-hidden mb-12 bg-brand-surface-dark border border-brand-text/5 ${event.imageKind === "poster" ? "aspect-[4/5] max-w-md" : "aspect-video"}`}>
               {event.image ? (
                   <Image
                       src={event.image}
@@ -78,7 +79,7 @@ export default async function EventDetail({ params }: Props) {
                       priority
                       sizes="(max-width: 1024px) 100vw, 1024px"
                       style={{ objectPosition: event.imagePosition }}
-                      className="object-cover"
+                      className={event.imageKind === "poster" ? "object-contain" : "object-cover"}
                   />
               ) : (
                   <EventCoverPlaceholder />

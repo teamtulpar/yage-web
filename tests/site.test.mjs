@@ -99,9 +99,10 @@ test("event slugs are unique, dates are valid and referenced assets exist", () =
   const { teamMembers } = loadSource("src/data/team.ts");
   const { conferenceSpeakers } = loadSource("src/data/conference.ts");
   assert.equal(new Set(events.map(({ slug }) => slug)).size, events.length);
-  for (const { slug, isoDate } of events) {
+  for (const { slug, isoDate, date } of events) {
     assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    assert.ok(Number.isFinite(Date.parse(isoDate)), slug);
+    if (isoDate) assert.ok(Number.isFinite(Date.parse(isoDate)), slug);
+    else assert.match(date, /^\d{4}$/, slug);
   }
   const assets = [
     ...showcaseImages, ...events.flatMap(({ image, gallery }) => [image, ...(gallery ?? [])]),

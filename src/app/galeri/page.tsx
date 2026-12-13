@@ -16,7 +16,7 @@ export default async function GalleryPage({
     const showcasePhotoNumber = Number(vitrin);
 
     const eventPhotos: GalleryPhotoItem[] = events.flatMap((event) =>
-        [...new Set([event.image, ...(event.gallery ?? [])])].flatMap((src) => src ? [{
+        [...new Set([event.imageKind === "poster" ? null : event.image, ...(event.gallery ?? [])])].flatMap((src) => src ? [{
             id: event.slug + "-" + (src.split("/").pop() ?? src).replace(/\.[^.]+$/, ""),
             src, title: event.title, date: event.date, category: event.category, slug: event.slug,
             position: src === event.image ? event.imagePosition : undefined,

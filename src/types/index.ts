@@ -1,5 +1,5 @@
 export type AcademicYear = "2024-2025" | "2025-2026" | "2026-2027";
-export type EventCategory = "Eğitim" | "Teknik" | "Panel" | "Gezi" | "Yarışma" | "Sosyal" | "Topluluk buluşması" | "Datathon";
+export type EventCategory = "Eğitim" | "Teknik" | "Panel" | "Gezi" | "Yarışma" | "Sosyal" | "Topluluk buluşması" | "Datathon" | "Konferans";
 
 export interface SiteConfig {
     contact: {
@@ -27,6 +27,7 @@ export interface CommunityEvent {
     summary: string;
     description: string;
     image: string | null;
+    imageKind?: "poster";
     imagePosition?: string;
     gallery?: (string | null)[];
     href?: string;

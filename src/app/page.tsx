@@ -13,6 +13,11 @@ import { events, activities, teamMembers, showcaseImages, sponsors } from "@/src
 
 export default function Home() {
   const featuredTeam = teamMembers.filter(member => member.isFeatured).slice(0, 8);
+  const statistics = [
+    { icon: Users, value: "700+", label: "Topluluk Üyesi" },
+    { icon: Calendar, value: events.length, label: "Düzenlenen Etkinlik" },
+    { icon: Rocket, value: 2, label: "AR-GE Projesi" },
+  ];
 
   return (
       <main className="flex flex-col min-h-screen">
@@ -39,24 +44,16 @@ export default function Home() {
           </div>
 
           <section className="py-16 md:py-24">
-            <div className="max-w-5xl mx-auto px-6">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6">
               <ScrollReveal>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 text-center sm:divide-x divide-white/5">
-                  <div className="flex flex-col items-center justify-center">
-                    <Users className="text-brand-muted mb-4 opacity-50" size={28} />
-                    <span className="text-4xl font-bold text-brand-text">700+</span>
-                    <span className="text-xs text-brand-muted/70 mt-2 font-mono uppercase tracking-widest">Topluluk Üyesi</span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center">
-                    <Calendar className="text-brand-muted mb-4 opacity-50" size={28} />
-                    <span className="text-4xl font-bold text-brand-text">{events.length}</span>
-                    <span className="text-xs text-brand-muted/70 mt-2 font-mono uppercase tracking-widest">Düzenlenen Etkinlik</span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center">
-                    <Rocket className="text-brand-muted mb-4 opacity-50" size={28} />
-                    <span className="text-4xl font-bold text-brand-text">2</span>
-                    <span className="text-xs text-brand-muted/70 mt-2 font-mono uppercase tracking-widest">AR-GE Projesi</span>
-                  </div>
+                <div className="grid grid-cols-3 divide-x divide-white/5 text-center sm:gap-12">
+                  {statistics.map(({ icon: Icon, value, label }) => (
+                    <div key={label} className="flex min-w-0 flex-col items-center px-1 sm:justify-center sm:px-0">
+                      <Icon aria-hidden="true" className="mb-2 size-5 text-brand-muted opacity-50 sm:mb-4 sm:size-7" />
+                      <span className="text-2xl font-bold text-brand-text sm:text-4xl">{value}</span>
+                      <span className="mt-2 text-balance font-mono text-[11px]/4 uppercase tracking-wide text-brand-muted/70 sm:text-xs sm:tracking-widest">{label}</span>
+                    </div>
+                  ))}
                 </div>
               </ScrollReveal>
             </div>

@@ -3,7 +3,8 @@
   margin-inline: auto;
 }
 
-.mobileSelector {
+.mobileControls,
+.position {
   display: none;
 }
 
@@ -207,64 +208,101 @@
 }
 
 @media (max-width: 39rem) {
-  .dots { display: none; }
-  .mobileSelector {
-    display: grid;
-    gap: .4rem;
-    width: min(100%, 25rem);
-    margin: 0 auto .7rem;
-    color: var(--ink);
-    font-weight: 650;
+  .dots,
+  .desktopControls {
+    display: none;
   }
 
-  .mobileSelector select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: .5rem .75rem;
-    border: 1px solid var(--card-border);
-    border-radius: .45rem;
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 1rem;
+  .mobileControls {
+    display: block;
+    width: min(100%, 26rem);
+    margin: 0 auto .75rem;
   }
 
-  .mobileSelector select:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+  .mobileControls .navigation {
+    justify-content: flex-start;
+    gap: .5rem;
+    margin-top: 0;
+  }
+
+  .mobileControls button:last-child {
+    margin-inline-start: auto;
+  }
+
+  .position {
+    display: inline-block;
+    min-width: 3rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .stage {
     min-height: auto;
+    touch-action: pan-y pinch-zoom;
   }
 
   .slide {
-    grid-template-columns: 1fr;
-    grid-template-areas: "actions" "portrait" "panel" "session" "timeline";
-    width: min(100%, 25rem);
+    grid-template-columns: clamp(4.5rem, 20vw, 6rem) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait panel"
+      "actions actions"
+      "bio bio"
+      "session session"
+      "timeline timeline";
+    width: min(100%, 26rem);
     margin-inline: auto;
-    gap: 1.5rem;
-    text-align: center;
+    gap: .75rem;
   }
 
   .portrait {
-    width: min(86%, 17rem);
-    justify-self: center;
-  }
-
-  .profileActions {
-    text-align: start;
-  }
-
-  .profileActions details {
-    margin-top: 0;
+    align-self: center;
+    border-radius: .65rem;
+    font-size: 1.8rem;
   }
 
   .panel {
+    display: contents;
+  }
+
+  .identity {
+    grid-area: panel;
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: .65rem .8rem;
+    border: 1px solid var(--card-border);
+    border-radius: .65rem;
+    background: var(--surface);
+  }
+
+  .panel h3 {
+    font-size: clamp(1.1rem, 5vw, 1.35rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .title {
+    font-size: .83rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .bio {
+    grid-area: bio;
     margin: 0;
+    font-size: .92rem;
+  }
+
+  .session a {
+    margin-top: 0;
   }
 
   .timeline {
-    padding-inline: .5rem;
-    text-align: left;
+    padding: .85rem 0 0;
+    border-top: 1px solid var(--line);
   }
 }

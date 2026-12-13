@@ -11,8 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ekip",
     "/iletisim",
     "/katil",
-    "/code-and-beyond",
-    ...events.map(({ slug }) => `/etkinlikler/${slug}`),
+    ...events.map(({ slug, href }) => href ?? `/etkinlikler/${slug}`),
   ];
 
   return paths.map((path) => ({ url: new URL(path, siteOrigin).href }));

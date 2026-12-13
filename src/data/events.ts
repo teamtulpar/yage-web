@@ -1,6 +1,7 @@
 import { CommunityEvent } from "../types";
+import { conferenceDateLabel, conferencePath, conferenceStart, conferenceTitle, conferenceVenue } from "./conference";
 
-export const eventCategories = ["Eğitim", "Gezi", "Panel", "Sosyal", "Yarışma"];
+export const eventCategories = ["Eğitim", "Gezi", "Panel", "Sosyal", "Yarışma", "Konferans"];
 export const academicYears = ["Tüm Dönemler", "2026-2027", "2025-2026", "2024-2025"];
 
 export const activities = ["YAZILIM", "EĞİTİMLER", "TEKNİK GEZİLER", "YARIŞMALAR", "PROJELER", "AR-GE"];
@@ -14,6 +15,61 @@ export const showcaseImages = [
 ];
 
 export const events: CommunityEvent[] = [
+    {
+        id: 28,
+        slug: "code-and-beyond",
+        date: conferenceDateLabel,
+        isoDate: conferenceStart.slice(0, 10),
+        academicYear: "2026-2027",
+        category: "Konferans",
+        location: `${conferenceVenue.university} · ${conferenceVenue.hall}`,
+        title: conferenceTitle,
+        summary: "BTK, AgeSA ve ASELSAN’dan dört konuşmacıyla yazılım ve siber güvenlik üzerine üç oturum.",
+        description: "Programda yazılım mimarisi, yazılım geliştirme ve siber güvenlik alanlarında çalışan dört konuşmacı yer alıyor. Üç teknik oturumu ödüllü yarışma ve fuaye sohbeti takip edecek.",
+        image: "/images/etkinlikler/code-and-beyond.png",
+        imageKind: "poster",
+        href: conferencePath,
+    },
+    {
+        id: 27,
+        slug: "java-egitimi-2026",
+        date: "24–26 Kasım ve 1–3 Aralık 2026",
+        isoDate: "2026-11-24",
+        academicYear: "2026-2027",
+        category: "Eğitim",
+        location: "Gazi Üniversitesi Teknoloji Fakültesi B Blok",
+        title: "Java Eğitimi",
+        summary: "İlk Java programımızı yazdık, değişkenleri ve koşulları bir not hesaplama örneğinde kullandık.",
+        description: "İlk derste Java’nın nasıl çalıştığını inceleyip basit bir program yazdık. Ardından değişkenler, veri tipleri ve operatörler üzerinde durduk. Kullanıcıdan veri almayı ve koşul yazmayı, girilen puanı harf notuna çeviren bir örnek üzerinden ele aldık.",
+        image: "/images/etkinlikler/java-egitimi-2026.png",
+        imageKind: "poster",
+    },
+    {
+        id: 26,
+        slug: "metehan-uluocak-tea-talk",
+        date: "19 Kasım 2026",
+        isoDate: "2026-11-19",
+        academicYear: "2026-2027",
+        category: "Panel",
+        location: "Coffee Up, Beşevler",
+        title: "Metehan Uluocak ile Tea Talk",
+        summary: "ASELSAN’da siber güvenlik mühendisi olarak çalışan Metehan Uluocak’la siber güvenlik üzerine konuştuk.",
+        description: "Tea Talk serisinde Metehan Uluocak’ı ağırladık. Siber güvenlik mühendisliği ve bu alanda çalışmak üzerine sohbet ettik.",
+        image: "/images/etkinlikler/metehan-uluocak-tea-talk.png",
+        imageKind: "poster",
+    },
+    {
+        id: 25,
+        slug: "tanisma-etkinligi-2026",
+        date: "2026",
+        academicYear: "2026-2027",
+        category: "Sosyal",
+        location: "",
+        title: "Tanışma Etkinliği 2026",
+        summary: "Yeni döneme, topluluğa katılan öğrencilerle tanışarak başladık.",
+        description: "Tanışma buluşmasında topluluğa yeni katılan öğrencilerle bir araya geldik. Yeni üyeler, ekipteki diğer öğrencilerle tanıştı.",
+        image: null,
+    },
     {
         id: 24,
         slug: "gazi-dataforge-26",

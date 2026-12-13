@@ -105,7 +105,7 @@ interface ScheduleEntry {
 }
 
 export const conferenceSchedule: ScheduleEntry[] = [
-  { start: "10:00", end: "10:20", label: "Açılış konuşmaları", detail: "Doç. Dr. Adem Tekerek ve Prof. Dr. O. Ayhan Erdem" },
+  { start: "10:00", end: "10:20", label: "Açılış" },
   {
     start: "10:30",
     end: "11:15",
@@ -120,7 +120,7 @@ export const conferenceSchedule: ScheduleEntry[] = [
     detail: sessionNames("11.30"),
     organization: { name: "AgeSA", logo: "agesa.png" },
   },
-  { start: "12:15", end: "13:30", label: "Öğle arası", detail: "Pizza servisi" },
+  { start: "12:15", end: "13:30", label: "Öğle arası", detail: "Pizza ikramı" },
   {
     start: "13:35",
     end: "14:35",
@@ -128,7 +128,7 @@ export const conferenceSchedule: ScheduleEntry[] = [
     detail: sessionNames("13.35"),
     organization: { name: "ASELSAN", logo: "aselsan-mavi.svg" },
   },
-  { start: "14:50", end: "15:10", label: "Ödüllü Kahoot ve kapanış" },
+  { start: "14:50", end: "15:10", label: "Ödüllü yarışma ve kapanış" },
   { start: "15:10", end: "16:30", label: "Fuaye sohbeti" },
 ];
 
