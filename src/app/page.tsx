@@ -60,6 +60,32 @@ export default function Home() {
           </section>
         </div>
 
+        <section id="etkinlikler" className="py-16 md:py-24 px-6 bg-brand-bg">
+          <div className="max-w-6xl mx-auto">
+            <ScrollReveal>
+              <div className="mb-12">
+                <h2 className="section-title">Son Etkinlikler</h2>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+              {events.slice(0, 3).map((event, i) => (
+                  <ScrollReveal key={event.id} delay={i * 100}>
+                    <EventCard event={event} />
+                  </ScrollReveal>
+              ))}
+            </div>
+
+            <ScrollReveal>
+              <div className="flex justify-center">
+                <Link href="/etkinlikler" className="content-link">
+                  Tüm Etkinlikleri İncele <ArrowRight size={14} />
+                </Link>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
         <section className="py-16 md:py-24 bg-brand-surface border-t border-b border-brand-text/5">
           <ScrollReveal delay={0}>
             <div className="max-w-6xl mx-auto px-6 mb-7 md:mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -89,32 +115,6 @@ export default function Home() {
               ))}
             </div>
           </ScrollReveal>
-        </section>
-
-        <section id="etkinlikler" className="py-16 md:py-24 px-6 bg-brand-bg">
-          <div className="max-w-6xl mx-auto">
-            <ScrollReveal>
-              <div className="mb-12">
-                <h2 className="section-title">Son Etkinlikler</h2>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-              {events.slice(0, 3).map((event, i) => (
-                  <ScrollReveal key={event.id} delay={i * 100}>
-                    <EventCard event={event} />
-                  </ScrollReveal>
-              ))}
-            </div>
-
-            <ScrollReveal>
-              <div className="flex justify-center">
-                <Link href="/etkinlikler" className="content-link">
-                  Tüm Etkinlikleri İncele <ArrowRight size={14} />
-                </Link>
-              </div>
-            </ScrollReveal>
-          </div>
         </section>
 
         <section id="katil" className="py-16 px-6 relative overflow-hidden border-y border-brand-text/5 bg-brand-surface-darker">
