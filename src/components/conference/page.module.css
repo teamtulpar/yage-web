@@ -29,6 +29,8 @@
 }
 
 .title {
+  font-family: "Rowdies", sans-serif;
+  font-weight: 700;
   max-width: 9ch;
   font-size: clamp(3rem, 7.3vw, 6.3rem);
   font-weight: 700;
@@ -218,6 +220,11 @@
   cursor: pointer;
 }
 
+.question button {
+  min-inline-size: 10rem;
+  justify-content: center;
+}
+
 .question button:disabled {
   cursor: progress;
   opacity: .65;
@@ -309,14 +316,14 @@
   padding-inline-start: .85rem;
 }
 
-.featuredSession h3 {
+.featuredSession .sessionLabel {
+  margin-bottom: .25rem;
   color: var(--muted);
   font-size: .82rem;
   font-weight: 700;
 }
 
-.featuredSession p {
-  margin-top: .25rem;
+.featuredSession h3 {
   font-size: clamp(1rem, 2.2vw, 1.28rem);
   line-height: 1.25;
   font-weight: 750;

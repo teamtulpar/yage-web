@@ -79,3 +79,62 @@ export const conferenceSpeakers: ConferenceSpeaker[] = [
     ],
   },
 ];
+
+export const conferenceTitle = "Code & Beyond";
+export const conferencePath = "/code-and-beyond";
+export const conferenceSlogan = "Değişen teknolojiler, yön veren mühendislik!";
+export const conferenceVenue = { university: "Gazi Üniversitesi, Teknoloji Fakültesi", hall: "A Blok 100. Yıl Salonu" };
+export const conferenceEnd = "2026-12-15T16:30:00+03:00";
+const date = new Date(conferenceStart);
+const dateOptions = { timeZone: "Europe/Istanbul" } as const;
+const day = new Intl.DateTimeFormat("tr-TR", { ...dateOptions, dateStyle: "full" }).format(date);
+const time = new Intl.DateTimeFormat("tr-TR", { ...dateOptions, timeStyle: "short" }).format(date).replace(":", ".");
+export const conferenceDateLabel = day + " · " + time;
+export const conferenceDescription = day + ", saat " + time + " · " + conferenceVenue.university + " · " + conferenceVenue.hall;
+
+function sessionNames(session: string) {
+  return conferenceSpeakers.filter((speaker) => speaker.session === session).map((speaker) => speaker.name).join(" ve ");
+}
+
+interface ScheduleEntry {
+  start: string;
+  end: string;
+  label: string;
+  detail?: string;
+  organization?: { name: string; logo: string };
+}
+
+export const conferenceSchedule: ScheduleEntry[] = [
+  { start: "10:00", end: "10:20", label: "Açılış konuşmaları", detail: "Doç. Dr. Adem Tekerek ve Prof. Dr. O. Ayhan Erdem" },
+  {
+    start: "10:30",
+    end: "11:15",
+    label: "1. Oturum",
+    detail: sessionNames("10.30"),
+    organization: { name: "Bilgi Teknolojileri ve İletişim Kurumu", logo: "btk.png" },
+  },
+  {
+    start: "11:30",
+    end: "12:15",
+    label: "2. Oturum",
+    detail: sessionNames("11.30"),
+    organization: { name: "AgeSA", logo: "agesa.png" },
+  },
+  { start: "12:15", end: "13:30", label: "Öğle arası", detail: "Pizza servisi" },
+  {
+    start: "13:35",
+    end: "14:35",
+    label: "3. Oturum",
+    detail: sessionNames("13.35"),
+    organization: { name: "ASELSAN", logo: "aselsan-mavi.svg" },
+  },
+  { start: "14:50", end: "15:10", label: "Ödüllü Kahoot ve kapanış" },
+  { start: "15:10", end: "16:30", label: "Fuaye sohbeti" },
+];
+
+export const conferenceSponsors = [
+  { name: "Cadillac Bilardo Cafe", logo: "cadillac-bilardo", category: "Çekiliş sponsoru" },
+  { name: "Castello", logo: "castello", category: "Çekiliş sponsoru" },
+  { name: "Good Beef Beşevler", logo: "good-beef", category: "Çekiliş sponsoru" },
+  { name: "Pasaport Pizza Bahçelievler", logo: "pasaport-pizza", category: "Fuaye sponsoru" },
+];

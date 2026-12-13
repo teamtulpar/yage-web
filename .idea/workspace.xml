@@ -1,17 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="23a9c80f-c04b-4ada-aea5-ae6b6b1fb132" name="Changes" comment="feat: add codeandbeyond page">
+    <list default="true" id="23a9c80f-c04b-4ada-aea5-ae6b6b1fb132" name="Changes" comment="feat: update codeandbeyond page">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/file.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/globe.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/cagri-celik.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/cagri-celik.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/metehan-uluocak.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/metehan-uluocak.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/onder-demir.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/onder-demir.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/talha-gunay.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/code-and-beyond/talha-gunay.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/git-github.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/git-github.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/havelsan-teatalk.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/havelsan-teatalk.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/tei-tusas.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/tei-tusas.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/etkinlikler/teknopark-ankara.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/etkinlikler/teknopark-ankara.jpeg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/galeri/foto-2.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/galeri/foto-2.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/galeri/foto-3.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/galeri/foto-3.jpeg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/images/logo/yage-logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/images/logo/yage-logo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/next.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vercel.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/window.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/api/conference-questions/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/conference-questions/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/api/contact/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/contact/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/api/join/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/join/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/ConferenceCountdown.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/ConferenceCube.tsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/QuestionForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/QuestionForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/SpeakerCarousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/SpeakerCarousel.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/page.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/page.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/font.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/page.module.css" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/code-and-beyond/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/code-and-beyond/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/ekip/TeamClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/ekip/TeamClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/ekip/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/ekip/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/etkinlikler/EventsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/etkinlikler/EventsClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/etkinlikler/[slug]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/etkinlikler/[slug]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/etkinlikler/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/etkinlikler/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/galeri/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/galeri/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/hakkimizda/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/hakkimizda/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/iletisim/ContactClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/iletisim/ContactClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/iletisim/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/iletisim/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/katil/JoinClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/katil/JoinClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/katil/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/katil/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/AetherHero.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/AetherHero.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/AnimatedCounter.tsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/main/ConferenceHero.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/ConferenceHero.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ui/location-map.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/location-map.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/EventCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/EventCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/FeaturedEventCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/FeaturedEventCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/Footer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/Footer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/FormElements.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/FormElements.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/GalleryViewer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/GalleryViewer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/Navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/PersonCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/PersonCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/main/ScrollReveal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/ScrollReveal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/blueprint-gradient-mesh.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/blueprint-gradient-mesh.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.module.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/data/conference.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/conference.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/events.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/events.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/siteData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/siteData.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/team.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/team.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/index.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +168,7 @@
       <workItem from="1792354824749" duration="163000" />
       <workItem from="1792437169093" duration="44000" />
       <workItem from="1796930990341" duration="855000" />
-      <workItem from="1797098837396" duration="4348000" />
+      <workItem from="1797098837396" duration="11569000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -250,7 +306,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797103318522</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="feat: update codeandbeyond page">
+      <option name="closed" value="true" />
+      <created>1797105977570</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1797105977570</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,6 +330,7 @@
     <MESSAGE value="commit" />
     <MESSAGE value="QR Code" />
     <MESSAGE value="feat: add codeandbeyond page" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add codeandbeyond page" />
+    <MESSAGE value="feat: update codeandbeyond page" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: update codeandbeyond page" />
   </component>
 </project>

@@ -1,13 +1,11 @@
+import { pageMetadata } from "@/src/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { events, teamMembers } from "../../data/siteData";
 import ScrollReveal from "../../components/main/ScrollReveal";
 
-export const metadata = {
-  title: "Hakkımızda",
-  description: "Gazi Üniversitesi Yazılım Araştırma ve Geliştirme Topluluğu olarak merak ettiğimiz şeyleri birlikte öğreniyor, üretiyor ve paylaşıyoruz.",
-};
+export const metadata = pageMetadata("/hakkimizda", "Hakkımızda", "Gazi Üniversitesi Yazılım Araştırma ve Geliştirme Topluluğunun çalışmaları ve kuruluşu.");
 
 const stats = [
   { value: teamMembers.length, label: "aktif ekip üyesi" },
@@ -52,7 +50,7 @@ export default function AboutPage() {
   return (
       <main className="flex flex-col min-h-screen bg-brand-bg">
         {/* Sola Yaslı (Orijinal) Hero Section */}
-        <section className="relative w-full pt-48 pb-32 px-6 overflow-hidden" aria-labelledby="about-title">
+        <section className="relative w-full pt-28 pb-16 md:pt-48 md:pb-32 px-6 overflow-hidden" aria-labelledby="about-title">
           <span id="about-hero-image-description" className="sr-only">YAGE üyeleri Teknopark Ankara gezisinde birlikte.</span>
 
           {/* Arka plan görseli ve sağa doğru azalan karartma */}
@@ -75,7 +73,7 @@ export default function AboutPage() {
               <p className="text-brand-muted font-mono text-sm tracking-widest uppercase mb-6">
                 Gazi Üniversitesi · Teknoloji Fakültesi
               </p>
-              <h1 id="about-title" className="text-5xl md:text-7xl font-bold text-brand-text tracking-tight mb-8 leading-tight max-w-3xl">
+              <h1 id="about-title" className="page-title mb-6 md:mb-8 max-w-3xl">
                 Merak ettiğimiz şeyleri birlikte öğreniyoruz.
               </h1>
               <p className="text-lg md:text-xl text-brand-muted/90 max-w-2xl mb-10 leading-relaxed">
@@ -102,12 +100,12 @@ export default function AboutPage() {
         </section>
 
         {/* Kurumsal / Samimi Vizyon */}
-        <section className="w-full py-24 px-6">
+        <section className="w-full py-16 md:py-24 px-6">
           <div className="max-w-5xl mx-auto">
             <ScrollReveal>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-brand-text leading-tight">
+                  <h2 className="section-title">
                     Farklı disiplinleri aynı hedefte buluşturuyoruz.
                   </h2>
                 </div>
@@ -121,11 +119,11 @@ export default function AboutPage() {
         </section>
 
         {/* Faaliyetler Grid (Yarışmalar Eklendi - 4'lü Grid) */}
-        <section className="w-full py-24 px-6 bg-brand-surface-dark/30 border-t border-brand-text/5" aria-labelledby="activities-title">
+        <section className="w-full py-16 md:py-24 px-6 bg-brand-surface-dark/30 border-t border-brand-text/5" aria-labelledby="activities-title">
           <div className="max-w-7xl mx-auto">
             <ScrollReveal>
               <div className="mb-16 text-center md:text-left">
-                <h2 id="activities-title" className="text-3xl md:text-4xl font-bold text-brand-text">Neler yapıyoruz?</h2>
+                <h2 id="activities-title" className="section-title">Neler yapıyoruz?</h2>
               </div>
             </ScrollReveal>
 

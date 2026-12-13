@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ProfileCardTestimonialCarousel } from "@/src/components/ui/profile-card-testimonial-carousel";
 import { conferenceSpeakers } from "@/src/data/conference";
 import QuestionForm from "./QuestionForm";
-import styles from "./page.module.css";
+import styles from "@/src/components/conference/page.module.css";
 
 const profiles = conferenceSpeakers.map(({ id, name, initials, role, organization, bio, portrait, session, career }) => ({
   id,

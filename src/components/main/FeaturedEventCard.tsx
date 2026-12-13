@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { CommunityEvent } from "../../types";
+import EventCoverPlaceholder from "./EventCoverPlaceholder";
 
 export default function FeaturedEventCard({ event }: { event: CommunityEvent }) {
     return (
@@ -14,21 +15,15 @@ export default function FeaturedEventCard({ event }: { event: CommunityEvent }) 
                 {event.image ? (
                     <Image
                         src={event.image}
-                        alt={event.title}
+                        alt=""
                         fill
                         priority
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        style={{ objectPosition: event.imagePosition }}
+                        className="object-cover motion-safe:transition-transform duration-200 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
                     />
                 ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-brand-surface-lighter via-brand-surface to-brand-bg p-6 text-center">
-                        <div className="w-12 h-12 rounded-full flex items-center justify-center mb-2 bg-brand-primary/10 text-brand-primary">
-                            <Sparkles size={22} />
-                        </div>
-                        <span className="text-xs font-mono text-brand-muted uppercase tracking-wider">
-              Öne Çıkan Etkinlik
-            </span>
-                    </div>
+                    <EventCoverPlaceholder />
                 )}
             </div>
 
@@ -37,19 +32,19 @@ export default function FeaturedEventCard({ event }: { event: CommunityEvent }) 
                 <div>
                     {/* Etiketler */}
                     <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-brand-primary text-brand-text shadow-sm">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-brand-primary-solid text-brand-text shadow-sm">
               En Yeni
             </span>
                         <div className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0" />
-                            <span className="text-xs font-medium tracking-wide text-brand-primary">
+                            <span className="text-xs font-medium tracking-wide text-brand-primary-light">
                 {event.category}
               </span>
                         </div>
                     </div>
 
                     {/* Başlık */}
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-text group-hover:text-brand-primary transition-colors leading-tight mb-2.5">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-text group-hover:text-brand-primary-light transition-colors leading-tight mb-2.5">
                         {event.title}
                     </h2>
 
@@ -67,7 +62,7 @@ export default function FeaturedEventCard({ event }: { event: CommunityEvent }) 
 
                 {/* Aksiyon Bağlantısı */}
                 <div className="pt-5 mt-4 border-t border-brand-text/5 flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary group-hover:text-brand-text transition-colors">
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary-light group-hover:text-brand-text transition-colors">
             Etkinliği incele
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </span>

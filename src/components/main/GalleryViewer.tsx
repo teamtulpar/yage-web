@@ -1,17 +1,18 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X, ChevronLeft, ChevronRight, Calendar, ArrowRight } from "lucide-react";
 
 export interface GalleryPhotoItem {
- id: number;
+ id: number | string;
  src: string;
+ position?: string;
  title: string;
- date: string;
+ date?: string;
  category: string;
- slug: string;
+ slug?: string;
 }
 
 interface GalleryViewerProps {
@@ -21,125 +22,187 @@ interface GalleryViewerProps {
 
 export default function GalleryViewer({ photos, initialIndex = null }: GalleryViewerProps) {
  const [currentIndex, setCurrentIndex] = useState<number | null>(initialIndex);
-
- const closeLightbox = () => setCurrentIndex(null);
-
- const showNext = useCallback(() => {
-  if (currentIndex !== null) {
-   setCurrentIndex((prev) => (prev! + 1) % photos.length);
-  }
- }, [currentIndex, photos.length]);
-
- const showPrev = useCallback(() => {
-  if (currentIndex !== null) {
-   setCurrentIndex((prev) => (prev! - 1 + photos.length) % photos.length);
-  }
- }, [currentIndex, photos.length]);
+ const grid = useRef<HTMLDivElement>(null);
+ const dialog = useRef<HTMLDialogElement>(null);
+ const opener = useRef<HTMLButtonElement | null>(null);
+ const openingScrollY = useRef(0);
+ const titleId = useId();
+ const currentPhoto = currentIndex !== null ? photos[currentIndex] : undefined;
+ const isOpen = Boolean(currentPhoto);
+ const galleryId = typeof currentPhoto?.id === "string" ? currentPhoto.id : null;
+ const managesGalleryUrl = typeof photos[0]?.id === "string";
 
  useEffect(() => {
-  const handleKeyDown = (e: KeyboardEvent) => {
-   if (currentIndex === null) return;
-   if (e.key === "Escape") closeLightbox();
-   if (e.key === "ArrowRight") showNext();
-   if (e.key === "ArrowLeft") showPrev();
-  };
+  if (!managesGalleryUrl) return;
+  const url = new URL(window.location.href);
+  if (!galleryId && !url.searchParams.has("photo") && !url.searchParams.has("foto") && !url.searchParams.has("vitrin")) return;
+  url.searchParams.delete("foto");
+  url.searchParams.delete("vitrin");
+  if (galleryId) url.searchParams.set("photo", galleryId);
+  else url.searchParams.delete("photo");
+  // Keep the framework router and back stack on the gallery page.
+  window.history.replaceState(window.history.state, "", url);
+ }, [galleryId, managesGalleryUrl]);
 
-  window.addEventListener("keydown", handleKeyDown);
-  document.body.style.overflow = currentIndex !== null ? "hidden" : "auto";
+ function closeLightbox() {
+  dialog.current?.close();
+  setCurrentIndex(null);
+  const previousButton = opener.current ?? grid.current?.querySelectorAll<HTMLButtonElement>("button").item(initialIndex ?? 0);
+  previousButton?.focus({ preventScroll: true });
+  if (window.scrollY !== openingScrollY.current) window.scrollTo({ top: openingScrollY.current, behavior: "instant" });
+ }
+
+ function movePhoto(direction: number) {
+  setCurrentIndex(index => index === null ? null : (index + direction + photos.length) % photos.length);
+ }
+
+ useEffect(() => {
+  const viewer = dialog.current;
+  if (!isOpen || !viewer) return;
+
+  const previousOverflow = document.body.style.overflow;
+  openingScrollY.current = window.scrollY;
+  viewer.showModal();
+  document.body.style.overflow = "hidden";
 
   return () => {
-   window.removeEventListener("keydown", handleKeyDown);
-   document.body.style.overflow = "auto";
+   if (viewer.open) viewer.close();
+   document.body.style.overflow = previousOverflow;
   };
- }, [currentIndex, showNext, showPrev]);
+ }, [isOpen]);
 
- if (!photos || photos.length === 0) return null;
-
- const currentPhoto = currentIndex !== null ? photos[currentIndex] : null;
+ if (photos.length === 0) return null;
 
  return (
      <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div ref={grid} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
        {photos.map((photo, index) => (
-           <div
+           <button
                key={photo.id}
-               onClick={() => setCurrentIndex(index)}
-               className="relative w-full aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer bg-brand-surface-dark border border-brand-text/5"
+               type="button"
+               aria-label={`${photo.title} · Fotoğraf ${index + 1}`}
+               aria-haspopup="dialog"
+               onClick={(event) => {
+                opener.current = event.currentTarget;
+                setCurrentIndex(index);
+               }}
+               className="relative w-full aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer bg-gradient-to-br from-brand-surface-lighter to-brand-surface-dark border border-brand-text/5 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
            >
             <Image
                 src={photo.src}
-                alt={photo.title}
+                alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                style={{ objectPosition: photo.position }}
+                className="object-cover motion-safe:transition-transform duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
-             <span className="text-brand-primary text-xs font-bold tracking-widest uppercase mb-1">{photo.category}</span>
-             <h3 className="text-white font-bold text-base leading-snug line-clamp-2">{photo.title}</h3>
-            </div>
-           </div>
+            <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+             <span className="text-brand-primary-light text-xs font-bold tracking-widest uppercase mb-1">{photo.category}</span>
+             <span className="text-white font-bold text-base leading-snug line-clamp-2">{photo.title}</span>
+            </span>
+           </button>
        ))}
       </div>
 
-      {currentIndex !== null && currentPhoto && (
-          <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 backdrop-blur-sm animate-fade-in">
+      <dialog
+          ref={dialog}
+          aria-labelledby={titleId}
+          onCancel={(event) => {
+           event.preventDefault();
+           closeLightbox();
+          }}
+          onKeyDown={(event) => {
+           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            if (document.activeElement?.tagName === "A") {
+             event.currentTarget.querySelector("button")?.focus();
+            }
+            movePhoto(event.key === "ArrowRight" ? 1 : -1);
+           }
+           if (event.key === "Tab") {
+            const controls = event.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]");
+            const first = controls.item(0);
+            const last = controls.item(controls.length - 1);
+            const edge = event.shiftKey ? first : last;
+            const next = event.shiftKey ? last : first;
 
-           <button
+            if (document.activeElement === edge && next) {
+             event.preventDefault();
+             next.focus();
+            }
+           }
+          }}
+          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-y-auto bg-black text-white open:grid"
+      >
+      {currentIndex !== null && currentPhoto && (
+          <>
+           <header className="flex min-w-0 items-center justify-between gap-3 border-b border-white/15 px-4 pb-2 pt-[max(.5rem,env(safe-area-inset-top))] sm:px-6">
+            <div role="status" className="font-mono text-sm text-white/80">{currentIndex + 1} / {photos.length}</div>
+            <button
+               type="button"
                onClick={closeLightbox}
-               className="absolute top-6 right-6 z-[110] p-3 text-white/70 hover:text-white bg-black/50 hover:bg-white/10 rounded-full transition-colors"
+               className="grid size-11 place-items-center rounded-full bg-neutral-900 text-white hover:bg-neutral-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                aria-label="Kapat"
            >
-            <X size={24} />
-           </button>
+              <X size={24} />
+            </button>
+           </header>
 
-           <button
-               onClick={showPrev}
-               className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-[110] p-4 text-white/50 hover:text-white hover:scale-110 transition-all"
-           >
-            <ChevronLeft size={36} />
-           </button>
-           <button
-               onClick={showNext}
-               className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-[110] p-4 text-white/50 hover:text-white hover:scale-110 transition-all"
-           >
-            <ChevronRight size={36} />
-           </button>
+           <div className="relative min-h-0 min-w-0">
 
-           <div className="relative w-full h-full max-h-[75vh] md:max-h-[80vh] px-4 md:px-24 flex items-center justify-center">
+           {photos.length > 1 && <>
+           <button
+               type="button"
+               aria-label="Önceki fotoğraf"
+               onClick={() => movePhoto(-1)}
+               className="absolute left-2 md:left-6 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-black/90 text-white hover:bg-neutral-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+           >
+            <ChevronLeft size={26} />
+           </button>
+           <button
+               type="button"
+               aria-label="Sonraki fotoğraf"
+               onClick={() => movePhoto(1)}
+               className="absolute right-2 md:right-6 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-black/90 text-white hover:bg-neutral-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+           >
+            <ChevronRight size={26} />
+           </button>
+           </>}
+
             <Image
                 src={currentPhoto.src}
                 alt={currentPhoto.title}
                 fill
                 sizes="100vw"
                 className="object-contain select-none pointer-events-none"
-                quality={100}
             />
            </div>
 
-           <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-             <h2 className="text-white text-xl md:text-2xl font-bold mb-2">{currentPhoto.title}</h2>
-             <div className="flex items-center gap-4 text-white/60 text-sm font-mono tracking-wider">
+           <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/15 px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:px-6 [@media(max-height:420px)]:pt-2">
+            <div className="min-w-0 flex-1">
+             <h2 id={titleId} className="text-white text-base sm:text-lg font-bold leading-tight">{currentPhoto.title}</h2>
+             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-white/80 text-xs font-mono">
               <span>{currentPhoto.category}</span>
-              <span className="w-1 h-1 rounded-full bg-white/30"></span>
-              <span className="flex items-center gap-1.5"><Calendar size={14} /> {currentPhoto.date}</span>
+              {currentPhoto.date && (
+                  <>
+                   <span className="w-1 h-1 rounded-full bg-white/30"></span>
+                   <span className="flex items-center gap-1.5"><Calendar size={14} /> {currentPhoto.date}</span>
+                  </>
+              )}
              </div>
             </div>
 
-            <Link
+            {currentPhoto.slug && <Link
                 href={`/etkinlikler/${currentPhoto.slug}`}
                 onClick={closeLightbox}
-                className="shrink-0 flex items-center gap-2 bg-brand-primary text-brand-text px-8 py-3.5 text-sm font-bold uppercase tracking-widest hover:bg-brand-text hover:text-brand-bg transition-colors rounded-sm"
+                className="shrink-0 inline-flex min-h-11 items-center gap-2 bg-brand-primary-solid text-brand-text px-4 py-2 text-sm font-bold hover:bg-brand-primary-solid-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors rounded-sm"
             >
              Etkinliği İncele <ArrowRight size={16} />
-            </Link>
-           </div>
-
-           <div className="absolute top-8 left-8 text-white/50 font-mono tracking-widest text-sm">
-            {currentIndex + 1} / {photos.length}
-           </div>
-          </div>
+            </Link>}
+           </footer>
+          </>
       )}
+      </dialog>
      </>
  );
 }

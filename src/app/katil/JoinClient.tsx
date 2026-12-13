@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { grades } from "@/src/lib/form-options";
+
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, CheckCircle2, XCircle } from "lucide-react";
 import ScrollReveal from "../../components/main/ScrollReveal";
@@ -9,6 +11,8 @@ import { Input, Textarea, Select } from "../../components/main/FormElements";
 
 export default function JoinClient() {
     const router = useRouter();
+    const pending = useRef(false);
+    const [errorMessage, setErrorMessage] = useState("");
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
     const [formData, setFormData] = useState({
         name: "", facultyDept: "", grade: "", email: "", phone: "",
@@ -41,7 +45,8 @@ export default function JoinClient() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!isFormValid) return;
+        if (!isFormValid || pending.current) return;
+        pending.current = true;
         setStatus("loading");
         try {
             const response = await fetch("/api/join", {
@@ -49,9 +54,14 @@ export default function JoinClient() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData),
             });
+            const result = await response.json();
+            if (!response.ok) setErrorMessage(result.error || "Başvuru gönderilemedi.");
             setStatus(response.ok ? "success" : "error");
         } catch {
+            setErrorMessage("Bağlantı kurulamadı. Lütfen tekrar deneyin.");
             setStatus("error");
+        } finally {
+            pending.current = false;
         }
     };
 
@@ -76,10 +86,6 @@ export default function JoinClient() {
 
                 {/* Gürültü ve Nokta (Dot) Deseni */}
                 <div
-                    className="absolute inset-0 opacity-[0.03] bg-repeat mix-blend-overlay"
-                    style={{ backgroundImage: 'url("https://cdn.21st.dev/assets/mirror/f5/f55dfc553c100e6da0ad95258a042b4100f0ff4bb03a5313d1f541984275e262.png")', backgroundSize: '150px' }}
-                />
-                <div
                     className="absolute inset-0 opacity-20"
                     style={{ backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`, backgroundSize: "24px 24px" }}
                 />
@@ -102,7 +108,7 @@ export default function JoinClient() {
                             <h1 className="text-4xl md:text-5xl font-bold text-brand-text mb-6 tracking-tight drop-shadow-sm">Yönetim Kuruluna Katıl</h1>
                             <div className="text-base md:text-lg text-brand-muted leading-relaxed max-w-2xl mx-auto flex flex-col gap-4 drop-shadow-sm">
                                 <p>
-                                    Gazi Üniversitesi Yazılım Araştırma ve Geliştirme Topluluğu (YAGE) olarak, yeni dönemde bizimle birlikte çalışacak ekip arkadaşlarımızı arıyoruz.
+                                    Gazi Üniversitesi Yazılım Araştırma ve Geliştirme Topluluğu (YAGE) olarak, yıl boyunca bizimle birlikte çalışacak ekip arkadaşları arıyoruz.
                                 </p>
                                 <p>
                                     Bu ekipte yer almak için üst düzey teknik bilgiye ihtiyacın yok. Aradığımız temel kriterler: <strong className="text-brand-text font-semibold">Sorumluluk bilinci, öğrenme hevesi ve takım çalışmasına yatkınlık.</strong>
@@ -117,11 +123,11 @@ export default function JoinClient() {
                     <div className="max-w-3xl mx-auto">
                         {status === "success" ? (
                             <ScrollReveal>
-                                <div className="bg-brand-surface/80 backdrop-blur-xl border border-brand-text/10 rounded-sm p-10 flex flex-col items-center text-center animate-fade-in shadow-2xl">
-                                    <CheckCircle2 size={56} className="text-brand-primary mb-6" />
+                                <div role="status" className="status-panel rounded-sm animate-fade-in">
+                                    <CheckCircle2 size={56} className="text-brand-primary-light mb-6" />
                                     <h2 className="text-2xl font-bold text-brand-text mb-3">Başvurun alındı.</h2>
                                     <p className="text-brand-muted text-base max-w-md mb-8 leading-relaxed">
-                                        YAGE'ye katılmak istediğin için teşekkürler. Başvurunu inceleyip belirttiğin e-posta adresinden sana ulaşacağız.
+                                        YAGE&apos;ye katılmak istediğin için teşekkürler. Başvurunu inceleyip belirttiğin e-posta adresinden sana ulaşacağız.
                                     </p>
                                     <button onClick={() => router.push('/')} className="text-sm font-bold text-brand-text bg-brand-text/5 border border-brand-text/10 px-6 py-3 rounded-sm hover:bg-brand-text/10 transition-colors flex items-center gap-2">
                                         Ana Sayfaya Dön <ArrowRight size={16} />
@@ -130,7 +136,7 @@ export default function JoinClient() {
                             </ScrollReveal>
                         ) : (
                             <ScrollReveal delay={50}>
-                                <form className="flex flex-col gap-8" onSubmit={handleSubmit}>
+                                <form aria-busy={status === "loading"} className="flex flex-col gap-8" onSubmit={handleSubmit}>
 
                                     {/* 1. KISIM: Kişisel Bilgiler */}
                                     <div className="bg-brand-surface/80 backdrop-blur-xl border border-brand-text/10 p-6 md:p-10 rounded-sm flex flex-col gap-6 shadow-xl">
@@ -144,7 +150,7 @@ export default function JoinClient() {
                                                 id="grade"
                                                 label="Sınıf"
                                                 placeholder="Sınıf Seçiniz"
-                                                options={[{ value: "Hazırlık", label: "Hazırlık" }, { value: "1. Sınıf", label: "1. Sınıf" }, { value: "2. Sınıf", label: "2. Sınıf" }, { value: "3. Sınıf", label: "3. Sınıf" }, { value: "4. Sınıf", label: "4. Sınıf" }]}
+                                                options={grades.map((grade) => ({ value: grade, label: grade }))}
                                                 value={formData.grade} onChange={handleChange} disabled={status === "loading"}
                                                 className="bg-brand-bg/50"
                                             />
@@ -162,7 +168,7 @@ export default function JoinClient() {
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                                 {allUnits.map((unit) => (
                                                     <button
-                                                        key={unit} type="button" onClick={() => handlePrimaryUnitSelect(unit)}
+                                                        key={unit} type="button" aria-pressed={formData.primaryUnit === unit} disabled={status === "loading"} onClick={() => handlePrimaryUnitSelect(unit)}
                                                         className={`p-3.5 text-left border rounded-sm transition-colors duration-200 ${
                                                             formData.primaryUnit === unit ? "border-brand-primary bg-brand-primary/10 text-brand-text" : "border-brand-text/10 bg-brand-bg/50 hover:border-brand-text/30 text-brand-muted hover:text-brand-text"
                                                         }`}
@@ -173,7 +179,7 @@ export default function JoinClient() {
                                             </div>
                                             {formData.primaryUnit && (
                                                 <p className="text-sm text-brand-muted mt-1 animate-fade-in">
-                                                    <strong className="text-brand-primary font-medium">{formData.primaryUnit}:</strong> {unitDetails[formData.primaryUnit].description}
+                                                    <strong className="text-brand-primary-light font-medium">{formData.primaryUnit}:</strong> {unitDetails[formData.primaryUnit].description}
                                                 </p>
                                             )}
                                         </div>
@@ -191,13 +197,13 @@ export default function JoinClient() {
                                         />
 
                                         <div className="flex flex-col gap-3">
-                                            <label className="text-sm font-medium text-brand-text/90">Başka birimlerde de değerlendirilmek ister misin? <span className="text-brand-muted/50 font-normal">(Opsiyonel - En fazla 2)</span></label>
+                                            <label className="text-sm font-medium text-brand-text/90">Başka birimlerde de değerlendirilmek ister misin? <span className="text-brand-muted font-normal">(İsteğe bağlı, en fazla 2)</span></label>
                                             <div className="flex flex-wrap gap-2">
                                                 {allUnits.filter(u => u !== formData.primaryUnit).map(unit => (
                                                     <button
-                                                        key={unit} type="button" onClick={() => toggleSecondaryUnit(unit)}
-                                                        disabled={!formData.primaryUnit}
-                                                        className={`px-3 py-2 text-xs font-medium border rounded-sm transition-colors ${
+                                                        key={unit} type="button" aria-pressed={formData.secondaryUnits.includes(unit)} onClick={() => toggleSecondaryUnit(unit)}
+                                                        disabled={!formData.primaryUnit || status === "loading"}
+                                                        className={`min-h-11 px-3 py-2 text-xs font-medium border rounded-sm transition-colors ${
                                                             formData.secondaryUnits.includes(unit) ? "border-brand-text/30 text-brand-text bg-brand-text/10" : "border-brand-text/5 text-brand-muted bg-brand-bg/50 hover:bg-brand-surface-light disabled:opacity-50 disabled:cursor-not-allowed"
                                                         }`}
                                                     >
@@ -222,15 +228,16 @@ export default function JoinClient() {
                                     {/* Hata Mesajı ve Gönder Butonu */}
                                     <div className="flex flex-col gap-4">
                                         {status === "error" && (
-                                            <div className="flex items-center justify-center gap-2 text-brand-error text-sm bg-brand-error/10 p-4 rounded-sm border border-brand-error/20">
-                                                <XCircle size={16} /><span>Başvuru gönderilemedi. Lütfen tekrar deneyin.</span>
+                                            <div role="alert" className="status-alert">
+                                                <XCircle size={16} /><span>{errorMessage}</span>
                                             </div>
                                         )}
 
                                         <button
                                             type="submit"
+                                            aria-busy={status === "loading"}
                                             disabled={status === "loading" || !isFormValid}
-                                            className="w-full flex justify-center items-center gap-2 bg-brand-primary text-brand-text px-10 py-4 text-sm font-bold hover:bg-brand-primary/80 transition-colors duration-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed shadow-xl"
+                                            className="w-full flex justify-center items-center gap-2 bg-brand-primary-solid text-brand-text px-10 py-4 text-sm font-bold hover:bg-brand-primary-solid-hover transition-colors duration-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed shadow-xl"
                                         >
                                             {status === "loading" ? <><Loader2 size={18} className="animate-spin" /> Gönderiliyor...</> : <>Başvuruyu Gönder <ArrowRight size={18} /></>}
                                         </button>

@@ -147,8 +147,13 @@ const AetherHero = () => {
             }
         };
 
-        const animate = () => {
+        const frameInterval = window.matchMedia("(pointer: coarse)").matches ? 32 : 16;
+        let lastFrame = -Infinity;
+        const animate = (now: number) => {
             if (!isAnimating) return;
+            animationFrameId = requestAnimationFrame(animate);
+            if (document.hidden || now - lastFrame < frameInterval) return;
+            lastFrame = now;
 
             ctx!.fillStyle = backgroundColor;
             ctx!.fillRect(0, 0, innerWidth, innerHeight);
@@ -157,7 +162,6 @@ const AetherHero = () => {
                 particles[i].update();
             }
             connect();
-            animationFrameId = requestAnimationFrame(animate);
         };
 
         const handleMouseMove = (event: MouseEvent) => {
@@ -180,7 +184,7 @@ const AetherHero = () => {
                         if (!isAnimating) {
                             isAnimating = true;
                             init();
-                            animate();
+                            animationFrameId = requestAnimationFrame(animate);
                         }
                     } else {
                         isAnimating = false;
@@ -254,14 +258,14 @@ const AetherHero = () => {
                             <Phone size={18} className="text-brand-social-whatsapp" /> WhatsApp Grubu <ArrowUpRight size={16} className="opacity-70 group-hover:opacity-100 transition-opacity" />
                         </a>
 
-                        <Link href="/katil" className="flex items-center justify-center gap-2 bg-transparent text-brand-text border border-brand-text/20 px-8 py-4 rounded-sm font-semibold hover:border-brand-primary hover:text-brand-primary transition-colors w-full sm:w-auto">
+                        <Link href="/katil" className="flex items-center justify-center gap-2 bg-transparent text-brand-text border border-brand-text/20 px-8 py-4 rounded-sm font-semibold hover:border-brand-primary hover:text-brand-primary-light transition-colors w-full sm:w-auto">
                             Aramıza Katıl
                         </Link>
                     </motion.div>
                 </div>
             </section>
 
-            <div className="absolute bottom-0 left-0 w-full px-6 pb-8 flex justify-between items-center text-[10px] sm:text-xs font-mono text-brand-muted/40 uppercase tracking-[0.2em] z-20 pointer-events-none">
+            <div className="absolute bottom-0 left-0 w-full px-6 pb-8 flex justify-between items-center text-[10px] sm:text-xs font-mono text-brand-muted uppercase tracking-[0.2em] z-20 pointer-events-none">
                 <span className="hidden sm:inline-block">Gazi University</span>
                 <span>Ankara / TR</span>
             </div>

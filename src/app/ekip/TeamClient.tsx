@@ -37,46 +37,54 @@ export default function TeamClient() {
         <main className="flex flex-col min-h-screen bg-brand-bg">
             <section className="page-header bg-brand-bg">
                 <div className="page-header-content">
-                    <ScrollReveal><h1 className="page-title">Ekibimiz</h1></ScrollReveal>
+                    <h1 className="page-title">Ekibimiz</h1>
                 </div>
             </section>
 
             <section
-                className={`w-full pt-4 pb-6 sticky top-[72px] md:top-[90px] z-40 px-6 transition-all duration-300 ${
-                    isSticky ? "bg-brand-bg/90 backdrop-blur-md border-b border-brand-text/5" : "bg-transparent border-transparent"
+                className={`w-full pt-4 pb-6 sticky top-[72px] md:top-[90px] z-40 px-6 border-b transition-colors duration-200 [overflow-anchor:none] ${
+                    isSticky ? "bg-brand-bg/90 backdrop-blur-md border-brand-text/5" : "bg-transparent border-transparent"
                 }`}
             >
-                <ScrollReveal delay={0} className="max-w-6xl mx-auto flex justify-center pointer-events-none">
-                    <div className="bg-brand-surface border border-brand-text/5 p-1.5 rounded-sm flex items-center gap-1 overflow-x-auto max-w-full hide-scrollbar pointer-events-auto shadow-xl">
+                <div className="max-w-6xl mx-auto flex justify-center">
+                    <label className="flex w-full max-w-sm flex-col gap-1.5 text-sm font-medium text-brand-muted pointer-events-auto lg:hidden">
+                        Birim seç
+                        <select value={activeTab} onChange={(event) => setActiveTab(event.target.value)} className="min-h-11 w-full rounded-sm border border-brand-control-border bg-brand-surface px-3 text-brand-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary-light">
+                            {tabs.map((tab) => <option key={tab} value={tab}>{tab}</option>)}
+                        </select>
+                    </label>
+                    <div className="hidden lg:flex bg-brand-surface border border-brand-text/5 p-1.5 rounded-sm items-center gap-1 max-w-full pointer-events-auto shadow-xl">
                         {tabs.map(tab => (
                             <button
                                 key={tab}
+                                aria-pressed={activeTab === tab}
                                 onClick={() => setActiveTab(tab)}
-                                className={`px-5 py-2.5 rounded-sm text-xs md:text-sm font-semibold tracking-wide whitespace-nowrap transition-all duration-300 ${
+                                className={`min-h-11 px-4 py-2.5 rounded-sm text-xs md:text-sm font-semibold tracking-wide whitespace-nowrap transition-all duration-300 ${
                                     activeTab === tab
-                                        ? "bg-brand-primary text-brand-text shadow-md"
-                                        : "text-brand-muted/70 hover:text-brand-text hover:bg-brand-text/5"
+                                        ? "bg-brand-primary-solid text-brand-text shadow-md"
+                                        : "text-brand-muted hover:text-brand-text hover:bg-brand-text/5"
                                 }`}
                             >
                                 {tab}
                             </button>
                         ))}
                     </div>
-                </ScrollReveal>
+                </div>
             </section>
 
             <section className="max-w-6xl mx-auto px-6 w-full pt-8 pb-24 min-h-[50vh]">
+                <h2 className="sr-only">{activeTab}</h2>
                 {activeTab === "Yönetim" && (
                     <div className="animate-fade-in flex flex-col items-center gap-10 md:gap-14">
-                        {president.length > 0 && <ScrollReveal><PersonCard member={president[0]} /></ScrollReveal>}
+                        {president.length > 0 && <PersonCard member={president[0]} />}
                         {vicePresidents.length > 0 && (
                             <div className="flex flex-wrap justify-center gap-8 md:gap-16">
-                                {vicePresidents.map((member, i) => <ScrollReveal key={i} delay={i * 100}><PersonCard member={member} /></ScrollReveal>)}
+                                {vicePresidents.map((member) => <PersonCard key={member.name} member={member} />)}
                             </div>
                         )}
                         {unitLeaders.length > 0 && (
                             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-6 md:gap-x-8 w-full justify-items-center">
-                                {unitLeaders.map((member, i) => <ScrollReveal key={i} delay={i * 50}><PersonCard member={member} roleOverride={`${member.unit} Birim Başkanı`} /></ScrollReveal>)}
+                                {unitLeaders.map((member) => <PersonCard key={member.name} member={member} roleOverride={`${member.unit} Birim Başkanı`} />)}
                             </div>
                         )}
                     </div>
@@ -86,10 +94,10 @@ export default function TeamClient() {
                     const activeUnitMembers = teamMembers.filter(m => m.unit === activeTab && !m.role.includes("Başkanı"));
                     return (
                         <div className="animate-fade-in flex flex-col items-center gap-10 md:gap-14">
-                            {activeUnitLeader && <ScrollReveal><PersonCard member={activeUnitLeader} roleOverride={`${activeTab} Birim Başkanı`} /></ScrollReveal>}
+                            {activeUnitLeader && <PersonCard member={activeUnitLeader} roleOverride={`${activeTab} Birim Başkanı`} />}
                             {activeUnitMembers.length > 0 && (
                                 <div className="flex flex-wrap justify-center gap-8 md:gap-12 w-full">
-                                    {activeUnitMembers.map((member, i) => <ScrollReveal key={i} delay={i * 50}><PersonCard member={member} hideRole={true} /></ScrollReveal>)}
+                                    {activeUnitMembers.map((member) => <PersonCard key={member.name} member={member} hideRole />)}
                                 </div>
                             )}
                         </div>

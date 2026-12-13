@@ -1,10 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { conferenceStart } from "@/src/data/conference";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { conferenceEnd, conferencePath, conferenceStart } from "@/src/data/conference";
 import styles from "./page.module.css";
 
 const startSeconds = Date.parse(conferenceStart) / 1000;
+const endTime = Date.parse(conferenceEnd);
 const parts = [
   { label: "Gün", seconds: 86_400, limit: Infinity },
   { label: "Saat", seconds: 3600, limit: 24 },
@@ -38,5 +41,21 @@ export default function ConferenceCountdown() {
         </div>
       ))}
     </dl>
+  );
+}
+
+function subscribeToEnd(callback: () => void) {
+  const remaining = endTime - Date.now();
+  if (remaining <= 0) return () => {};
+  const timeout = window.setTimeout(callback, remaining);
+  return () => window.clearTimeout(timeout);
+}
+
+export function ConferenceArchiveLink() {
+  const finished = useSyncExternalStore(subscribeToEnd, () => Date.now() >= endTime, () => false);
+  return (
+    <Link href={conferencePath} className={styles.primaryLink}>
+      {finished ? "Konferans arşivi" : "Konferansı incele"} <ArrowUpRight size={18} aria-hidden="true" />
+    </Link>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import styles from "./profile-card-testimonial-carousel.module.css";
 
@@ -34,6 +34,7 @@ function subscribeToMotion(callback: () => void) {
 export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, renderActions }: ProfileCardTestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [rotation, setRotation] = useState<boolean | null>(null);
+  const carousel = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const reducedMotion = useSyncExternalStore(
     subscribeToMotion,
@@ -51,7 +52,7 @@ export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, re
         const panel = stage.current;
         if (!panel || document.hidden) return false;
         const { top, bottom } = panel.getBoundingClientRect();
-        if (bottom <= 0 || top >= window.innerHeight || panel.contains(document.activeElement) || panel.querySelector("details[open]")) return false;
+        if (bottom <= 0 || top >= window.innerHeight || carousel.current?.contains(document.activeElement) || panel.querySelector("details[open]")) return false;
         if (window.matchMedia("(hover: hover)").matches && panel.matches(":hover")) return false;
 
         setCurrentIndex((index) => (index + 1) % count);
@@ -72,19 +73,25 @@ export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, re
   if (!current) return null;
 
   return (
-    <div className={styles.carousel} aria-label="Konuşmacılar">
+    <div ref={carousel} className={styles.carousel} aria-label="Konuşmacılar">
+      <label className={styles.mobileSelector}>
+        <span>Konuşmacı seç</span>
+        <select
+          value={currentIndex}
+          onChange={(event) => {
+            setRotation(false);
+            setCurrentIndex(Number(event.target.value));
+          }}
+        >
+          {profiles.map(({ id, name }, index) => <option key={id} value={index}>{name}</option>)}
+        </select>
+      </label>
       <div ref={stage} className={styles.stage} aria-live={rotating ? "off" : "polite"}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={current.id}
-            initial={{ opacity: reducedMotion ? 1 : 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: reducedMotion ? 1 : 0 }}
-            transition={{ duration: reducedMotion ? 0 : .28, ease: "easeInOut" }}
-            className={styles.slide}
-          >
+        <div className={styles.slide}>
+            <div className={styles.profileActions} key={current.id}>{renderActions(current)}</div>
             <div className={styles.portrait}>
               {current.imageUrl ? (
+                <motion.div key={current.id} className={styles.portraitImage} initial={{ opacity: reducedMotion ? 1 : .85 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .22 }}>
                 <Image
                   src={current.imageUrl}
                   alt={current.name}
@@ -93,17 +100,15 @@ export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, re
                   draggable={false}
                   className={current.id === "onder-demir" ? styles.lowerPortrait : undefined}
                 />
+                </motion.div>
               ) : <span aria-hidden="true">{current.initials}</span>}
             </div>
-            <div className={styles.profileDetails}>
-              <div className={styles.panel}>
+            <div className={styles.panel}>
                 <h3>{current.name}</h3>
                 <p className={styles.title}>{current.title}</p>
                 {current.description && <p className={styles.bio}>{current.description}</p>}
-                {renderSessionLink(current)}
-              </div>
-              {renderActions(current)}
             </div>
+            <div className={styles.session}>{renderSessionLink(current)}</div>
             <div className={styles.timeline}>
               <h4>Özgeçmiş</h4>
               <ol>
@@ -116,8 +121,7 @@ export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, re
                 ))}
               </ol>
             </div>
-          </motion.div>
-        </AnimatePresence>
+        </div>
       </div>
       <div className={styles.navigation}>
         <button type="button" className={styles.arrow} onClick={() => setCurrentIndex((currentIndex - 1 + count) % count)} aria-label="Önceki konuşmacı">
@@ -131,7 +135,7 @@ export function ProfileCardTestimonialCarousel({ profiles, renderSessionLink, re
         <button type="button" className={styles.arrow} onClick={() => setCurrentIndex((currentIndex + 1) % count)} aria-label="Sonraki konuşmacı">
           <ChevronRight size={22} aria-hidden="true" />
         </button>
-        <button type="button" className={`${styles.arrow} ${styles.autoplay}`} onClick={() => setRotation(!rotating)} aria-label={rotating ? "Otomatik akışı durdur" : "Otomatik akışı başlat"}>
+        <button type="button" className={styles.arrow} onClick={() => setRotation(!rotating)} aria-label={rotating ? "Otomatik akışı durdur" : "Otomatik akışı başlat"}>
           {rotating ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
         </button>
       </div>

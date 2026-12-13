@@ -1,10 +1,8 @@
-import Link from "next/link";
-import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
-import ConferenceCountdown from "@/src/app/code-and-beyond/ConferenceCountdown";
-import ConferenceCube from "@/src/app/code-and-beyond/ConferenceCube";
-import { rowdies } from "@/src/app/code-and-beyond/font";
-import styles from "@/src/app/code-and-beyond/page.module.css";
-import { conferenceStart } from "@/src/data/conference";
+import { CalendarDays, MapPin } from "lucide-react";
+import ConferenceCountdown, { ConferenceArchiveLink } from "@/src/components/conference/ConferenceCountdown";
+import ConferenceCube from "@/src/components/conference/ConferenceCube";
+import styles from "@/src/components/conference/page.module.css";
+import { conferenceDateLabel, conferenceSlogan, conferenceStart, conferenceTitle, conferenceVenue } from "@/src/data/conference";
 
 export default function ConferenceHero() {
   return (
@@ -16,24 +14,22 @@ export default function ConferenceHero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 mask-[linear-gradient(to_right,transparent_12%,#000_65%)] bg-[linear-gradient(to_right,#b2c9f018_1px,transparent_1px),linear-gradient(to_bottom,#b2c9f018_1px,transparent_1px)] bg-size-[48px_48px]" />
       <div className={`${styles.shell} ${styles.heroInner}`}>
         <div>
-          <h2 id="conference-title" className={`${rowdies.className} ${styles.title}`}>
-            Code &amp; Beyond
+          <h2 id="conference-title" className={styles.title}>
+            {conferenceTitle}
           </h2>
-          <p className={styles.slogan}>Değişen teknolojiler, yön veren mühendislik!</p>
+          <p className={styles.slogan}>{conferenceSlogan}</p>
           <div className={styles.facts}>
             <div>
               <CalendarDays size={20} aria-hidden="true" />
-              <time dateTime={conferenceStart}>15 Aralık 2026 Salı · 10.00</time>
+              <time dateTime={conferenceStart}>{conferenceDateLabel}</time>
             </div>
             <div>
               <MapPin size={20} aria-hidden="true" />
-              <p>Gazi Üniversitesi, Teknoloji Fakültesi<br />A Blok 100. Yıl Salonu</p>
+              <p>{conferenceVenue.university}<br />{conferenceVenue.hall}</p>
             </div>
           </div>
           <ConferenceCountdown />
-          <Link href="/code-and-beyond" className={styles.primaryLink}>
-            Konferansı incele <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+          <ConferenceArchiveLink />
         </div>
         <div className="w-[min(65%,14rem)] justify-self-center drop-shadow-xl sm:w-full sm:max-w-[21rem]">
           <ConferenceCube />

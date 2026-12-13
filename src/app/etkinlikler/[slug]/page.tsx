@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { pageMetadata } from "@/src/lib/page-metadata";
 import Link from "next/link";
-import { ArrowLeft, Calendar, MapPin, Tag, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin, Tag } from "lucide-react";
 import { events } from "../../../data/siteData";
 import ScrollReveal from "../../../components/main/ScrollReveal";
 import GalleryViewer from "../../../components/main/GalleryViewer";
+import EventCoverPlaceholder from "../../../components/main/EventCoverPlaceholder";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -22,10 +24,7 @@ export async function generateMetadata({ params }: Props) {
 
   if (!event) return { title: "Etkinlik Bulunamadı" };
 
-  return {
-    title: event.title,
-    description: event.summary,
-  };
+  return pageMetadata("/etkinlikler/" + event.slug, event.title, event.summary, event.image);
 }
 
 export default async function EventDetail({ params }: Props) {
@@ -36,7 +35,7 @@ export default async function EventDetail({ params }: Props) {
     notFound();
   }
 
-  const hasGallery = event.gallery && event.gallery.length > 0;
+  const galleryPhotos = event.gallery?.filter((src) => src !== null) ?? [];
 
   return (
       <main className="flex flex-col min-h-screen bg-brand-bg pt-32 pb-24 px-6">
@@ -78,19 +77,17 @@ export default async function EventDetail({ params }: Props) {
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 1024px"
+                      style={{ objectPosition: event.imagePosition }}
                       className="object-cover"
                   />
               ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-brand-muted/30">
-                    <ImageIcon size={48} className="mb-2" />
-                    <span className="text-sm font-mono tracking-widest uppercase">Görsel Bulunamadı</span>
-                  </div>
+                  <EventCoverPlaceholder />
               )}
             </div>
           </ScrollReveal>
 
           <ScrollReveal delay={300}>
-            <div className="prose prose-invert prose-brand max-w-none">
+            <div className="prose prose-invert prose-brand max-w-[66ch] text-lg">
               {event.description.split('\n\n').map((paragraph, index) => (
                   <p key={index} className="text-lg text-brand-muted/90 leading-relaxed mb-6">
                     {paragraph}
@@ -99,11 +96,11 @@ export default async function EventDetail({ params }: Props) {
             </div>
           </ScrollReveal>
 
-          {hasGallery && (
+          {galleryPhotos.length > 0 && (
               <ScrollReveal delay={400}>
                 <div className="mt-16 pt-16 border-t border-brand-text/5">
                   <h2 className="text-2xl font-bold text-brand-text mb-8 tracking-tight">Etkinlikten Kareler</h2>
-                  <GalleryViewer photos={event.gallery!.map((src, id) => ({
+                  <GalleryViewer photos={galleryPhotos.map((src, id) => ({
                     id,
                     src,
                     title: event.title,

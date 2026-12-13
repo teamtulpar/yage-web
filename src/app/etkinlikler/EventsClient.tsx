@@ -64,9 +64,8 @@ export default function EventsClient() {
                     <ScrollReveal delay={100}>
                         <div className="flex flex-col gap-3.5">
                             <div
-                                className="flex items-center gap-2 overflow-x-auto pb-2 -mx-6 px-6 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
-                                style={{ scrollbarWidth: "none" }}
-                                role="tablist"
+                                className="flex flex-wrap items-center gap-2 pb-2"
+                                role="group"
                                 aria-label="Etkinlik kategorileri"
                             >
                                 {eventCategories.map((cat) => {
@@ -75,12 +74,11 @@ export default function EventsClient() {
                                         <button
                                             key={cat}
                                             type="button"
-                                            role="tab"
-                                            aria-selected={isActive}
-                                            onClick={() => setActiveCategory(cat)}
-                                            className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 shrink-0 ${
+                                            aria-pressed={isActive}
+                                            onClick={() => setActiveCategory(isActive ? "" : cat)}
+                                            className={`inline-flex min-h-11 items-center px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 shrink-0 ${
                                                 isActive
-                                                    ? "bg-brand-primary text-brand-text font-semibold shadow-sm"
+                                                    ? "bg-brand-primary-solid text-brand-text font-semibold shadow-sm"
                                                     : "bg-brand-surface-lighter text-brand-muted hover:text-brand-text hover:bg-brand-surface border border-brand-text/10"
                                             }`}
                                         >
@@ -93,9 +91,10 @@ export default function EventsClient() {
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
                                 <div className="relative shrink-0 sm:w-60">
                                     <select
+                                        aria-label="Akademik dönem"
                                         value={activeYear}
                                         onChange={(e) => setActiveYear(e.target.value)}
-                                        className="w-full appearance-none bg-brand-surface text-brand-text border border-brand-text/10 rounded-sm pl-4 pr-10 py-2.5 text-base sm:text-sm font-medium focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors cursor-pointer"
+                                        className="w-full appearance-none bg-brand-surface text-brand-text border border-brand-control-border rounded-sm pl-4 pr-10 py-2.5 text-base sm:text-sm font-medium focus:outline-none focus:border-brand-primary-light focus:ring-1 focus:ring-brand-primary-light transition-colors cursor-pointer"
                                     >
                                         {academicYears.map((year) => (
                                             <option key={year} value={year} className="bg-brand-surface-dark text-brand-text py-2">
@@ -116,16 +115,18 @@ export default function EventsClient() {
                                     />
                                     <input
                                         type="text"
+                                        aria-label="Etkinlik başlığı veya özeti ara"
                                         placeholder="Etkinlik başlığı veya özet ara..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full bg-brand-surface border border-brand-text/10 rounded-sm py-2.5 pl-10 pr-10 text-base sm:text-sm text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors"
+                                        className="w-full bg-brand-surface border border-brand-control-border rounded-sm py-2.5 pl-10 pr-14 text-base sm:text-sm text-brand-text placeholder:text-brand-muted focus:outline-none focus:border-brand-primary-light focus:ring-1 focus:ring-brand-primary-light transition-colors"
                                     />
                                     {searchQuery && (
                                         <button
                                             type="button"
+                                            aria-label="Aramayı temizle"
                                             onClick={() => setSearchQuery("")}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text p-1 text-xs transition-colors"
+                                            className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-sm text-brand-muted hover:text-brand-text text-xs transition-colors"
                                         >
                                             ✕
                                         </button>
@@ -142,13 +143,13 @@ export default function EventsClient() {
                     <ScrollReveal delay={200}>
                         {!isDefaultView && (
                             <div className="flex items-center justify-between gap-4 py-3 mb-4 border-b border-brand-text/5">
-                                <p className="text-sm text-brand-muted">
+                                <p role="status" className="text-sm text-brand-muted">
                                     <span className="font-semibold text-brand-text">{filteredEvents.length}</span> etkinlik listeleniyor
                                 </p>
                                 <button
                                     type="button"
                                     onClick={handleResetFilters}
-                                    className="inline-flex items-center gap-1.5 text-xs text-brand-primary hover:text-brand-text transition-colors"
+                                    className="inline-flex min-h-11 items-center gap-1.5 text-xs text-brand-primary-light hover:text-brand-text transition-colors"
                                 >
                                     <RotateCcw size={13} />
                                     Filtreleri sıfırla
@@ -157,17 +158,15 @@ export default function EventsClient() {
                         )}
 
                         {filteredEvents.length === 0 ? (
-                            <div className="py-20 px-6 text-center border border-brand-text/10 bg-brand-surface rounded-sm flex flex-col items-center justify-center max-w-lg mx-auto my-8">
-                                <div className="w-12 h-12 rounded-full bg-brand-surface-light flex items-center justify-center text-brand-muted mb-4 border border-brand-text/5">
+                            <div className="status-panel rounded-sm max-w-lg mx-auto my-8">
+                                <div className="status-icon">
                                     <Search size={22} />
                                 </div>
-                                <h3 className="text-lg font-semibold text-brand-text mb-2">
-                                    Bu filtreyle etkinlik bulunamadı
-                                </h3>
+                                <h2 className="text-lg font-semibold text-brand-text">Bu filtreyle etkinlik bulunamadı</h2>
                                 <button
                                     type="button"
                                     onClick={handleResetFilters}
-                                    className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-sm text-sm font-bold text-brand-text bg-brand-primary hover:bg-brand-primary/80 transition-colors"
+                                    className="mt-2 inline-flex min-h-11 items-center gap-2 px-6 py-2.5 rounded-sm text-sm font-bold text-brand-text bg-brand-primary-solid hover:bg-brand-primary-solid-hover transition-colors"
                                 >
                                     <RotateCcw size={14} />
                                     Filtreleri Temizle

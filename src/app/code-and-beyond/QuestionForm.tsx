@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { MessageSquare } from "lucide-react";
 import { Textarea } from "@/src/components/main/FormElements";
 import { conferenceQuestionMaxLength } from "@/src/data/conference";
-import styles from "./page.module.css";
+import styles from "@/src/components/conference/page.module.css";
 
 interface QuestionFormProps {
   speakerId: string;
@@ -59,7 +59,7 @@ export default function QuestionForm({ speakerId, name, draft, onDraftChange }: 
         <MessageSquare size={17} aria-hidden="true" />
         Soru sor
       </summary>
-      <form onSubmit={submitQuestion}>
+      <form onSubmit={submitQuestion} aria-busy={sending}>
         <Textarea
           id={fieldId}
           name="question"

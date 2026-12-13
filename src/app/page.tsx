@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowRight, Users, Calendar, Rocket } from "lucide-react";
 
 import ScrollReveal from "@/src/components/main/ScrollReveal";
-import AnimatedCounter from "@/src/components/main/AnimatedCounter";
 import EventCard from "@/src/components/main/EventCard";
 import AetherHero from "@/src/components/main/AetherHero";
 import PersonCard from "@/src/components/main/PersonCard";
@@ -22,52 +21,40 @@ export default function Home() {
 
         <div className="bg-brand-surface-dark">
 
-          {/* Metin bölümü kaldırıldı. border-y yerine border-b kullanılarak AetherHero ile kesintisiz geçiş sağlandı. */}
-          <div className="flex overflow-hidden py-8 relative select-none border-b border-brand-text/5 bg-brand-surface-darker">
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-brand-surface-darker to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-brand-surface-darker to-transparent z-10 pointer-events-none"></div>
-
-            <div className="flex w-fit animate-marquee-slow">
-              <div className="flex items-center shrink-0">
-                {activities.map((activity, i) => (
-                    <div key={`act-1-${i}`} className="flex items-center">
-                      <span className="text-sm md:text-base font-bold tracking-[0.3em] text-brand-muted/40 uppercase whitespace-nowrap">
-                        {activity}
-                      </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-primary opacity-50 mx-16 md:mx-32"></span>
-                    </div>
-                ))}
-              </div>
-              <div className="flex items-center shrink-0">
-                {activities.map((activity, i) => (
-                    <div key={`act-2-${i}`} className="flex items-center">
-                      <span className="text-sm md:text-base font-bold tracking-[0.3em] text-brand-muted/40 uppercase whitespace-nowrap">
-                        {activity}
-                      </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-primary opacity-50 mx-16 md:mx-32"></span>
-                    </div>
-                ))}
-              </div>
+          <div className="relative flex overflow-hidden border-b border-brand-text/5 bg-brand-surface-darker py-8 select-none">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-brand-surface-darker to-transparent motion-reduce:hidden" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-brand-surface-darker to-transparent motion-reduce:hidden" />
+            <div className="flex w-fit motion-safe:animate-marquee-slow motion-reduce:mx-auto motion-reduce:w-full">
+              {[false, true].map((duplicate) => (
+                <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`flex shrink-0 items-center ${duplicate ? "motion-reduce:hidden" : "motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-4"}`}>
+                  {activities.map((activity) => (
+                    <li key={activity} className="flex items-center">
+                      <span className="whitespace-nowrap text-sm font-bold uppercase tracking-[.3em] text-brand-muted/75 md:text-base">{activity}</span>
+                      <span aria-hidden="true" className="mx-16 size-1.5 rounded-full bg-brand-primary opacity-50 md:mx-32 motion-reduce:hidden" />
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
 
-          <section className="py-24">
+          <section className="py-16 md:py-24">
             <div className="max-w-5xl mx-auto px-6">
               <ScrollReveal>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 text-center sm:divide-x divide-white/5">
                   <div className="flex flex-col items-center justify-center">
                     <Users className="text-brand-muted mb-4 opacity-50" size={28} />
-                    <AnimatedCounter end={700} suffix="+" />
+                    <span className="text-4xl font-bold text-brand-text">700+</span>
                     <span className="text-xs text-brand-muted/70 mt-2 font-mono uppercase tracking-widest">Topluluk Üyesi</span>
                   </div>
                   <div className="flex flex-col items-center justify-center">
                     <Calendar className="text-brand-muted mb-4 opacity-50" size={28} />
-                    <AnimatedCounter end={events.length} />
+                    <span className="text-4xl font-bold text-brand-text">{events.length}</span>
                     <span className="text-xs text-brand-muted/70 mt-2 font-mono uppercase tracking-widest">Düzenlenen Etkinlik</span>
                   </div>
                   <div className="flex flex-col items-center justify-center">
                     <Rocket className="text-brand-muted mb-4 opacity-50" size={28} />
-                    <AnimatedCounter end={2} />
+                    <span className="text-4xl font-bold text-brand-text">2</span>
                     <span className="text-xs text-brand-muted/70 mt-2 font-mono uppercase tracking-widest">AR-GE Projesi</span>
                   </div>
                 </div>
@@ -76,10 +63,10 @@ export default function Home() {
           </section>
         </div>
 
-        <section className="py-24 bg-brand-surface border-t border-b border-brand-text/5">
+        <section className="py-16 md:py-24 bg-brand-surface border-t border-b border-brand-text/5">
           <ScrollReveal delay={0}>
-            <div className="max-w-6xl mx-auto px-6 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <h2 className="text-2xl font-bold text-brand-text uppercase tracking-widest">Bizden Kareler</h2>
+            <div className="max-w-6xl mx-auto px-6 mb-7 md:mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <h2 className="section-title">Bizden Kareler</h2>
               <Link href="/galeri" className="content-link">
                 Tüm galeri <ArrowRight size={16} />
               </Link>
@@ -87,31 +74,31 @@ export default function Home() {
           </ScrollReveal>
 
           <ScrollReveal delay={100}>
-            <div className="flex overflow-x-auto md:overflow-hidden h-64 md:h-[450px] snap-x snap-mandatory hide-scrollbar w-[calc(100%-48px)] max-w-[1104px] mx-auto gap-3 rounded-2xl">
+            <div className="flex overflow-x-auto md:overflow-hidden h-64 md:h-[clamp(15rem,25vw,21rem)] snap-x snap-mandatory hide-scrollbar w-[calc(100%-48px)] max-w-[1104px] mx-auto gap-3 rounded-2xl">
               {showcaseImages.map((image, i) => (
                   <Link
-                      href={`/galeri?foto=${i + 1}`}
+                      href={`/galeri?vitrin=${i + 1}`}
                       aria-label={`Fotoğraf ${i + 1}: galeride büyüt`}
                       key={i}
-                      className="shrink-0 h-full bg-brand-surface-lighter snap-center relative group overflow-hidden w-[82%] rounded-xl md:w-auto md:min-w-0 md:flex-1 md:transition-[flex-grow] md:duration-1000 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:flex-[2.2] block cursor-pointer"
+                      className="shrink-0 h-full bg-brand-surface-lighter snap-center relative group overflow-hidden w-[82%] rounded-xl md:w-auto md:min-w-0 md:flex-1 motion-safe:md:transition-[flex-grow] motion-safe:md:duration-250 md:hover:flex-[2] md:focus-visible:flex-[2] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-primary-light block cursor-pointer"
                   >
                     {image.startsWith("/") ? (
-                        <Image src={image} alt={`YAGE Vitrin ${i + 1}`} fill sizes="(max-width: 768px) 85vw, 33vw" className="object-cover" />
+                        <Image src={image} alt={`YAGE Vitrin ${i + 1}`} fill sizes="(max-width: 768px) 85vw, 33vw" className="object-cover" style={{ objectPosition: ["50% 38%", "50% 42%", "50% 45%", "50% 44%", "50% 44%"][i] ?? "center" }} />
                     ) : (
                         <div className="absolute inset-0 flex items-center justify-center text-brand-muted/20 text-sm font-mono z-0">IMG_{i+1}</div>
                     )}
-                    <div className="absolute inset-0 bg-brand-bg/10 md:group-hover:bg-transparent transition-colors duration-1000 pointer-events-none z-10"></div>
+                    <div className="absolute inset-0 bg-brand-bg/10 md:group-hover:bg-transparent md:group-focus-visible:bg-transparent transition-colors duration-200 pointer-events-none z-10"></div>
                   </Link>
               ))}
             </div>
           </ScrollReveal>
         </section>
 
-        <section id="etkinlikler" className="py-24 px-6 bg-brand-bg">
+        <section id="etkinlikler" className="py-16 md:py-24 px-6 bg-brand-bg">
           <div className="max-w-6xl mx-auto">
             <ScrollReveal>
               <div className="mb-12">
-                <h2 className="text-3xl font-bold text-brand-text tracking-tight">Son Etkinlikler</h2>
+                <h2 className="section-title">Son Etkinlikler</h2>
               </div>
             </ScrollReveal>
 
@@ -152,11 +139,11 @@ export default function Home() {
           </ScrollReveal>
         </section>
 
-        <section className="py-32 px-6 bg-brand-bg">
+        <section className="py-20 md:py-32 px-6 bg-brand-bg">
           <div className="max-w-6xl mx-auto">
             <ScrollReveal>
               <div className="mb-16">
-                <h2 className="text-3xl font-bold text-brand-text tracking-tight">Yönetim Kurulu</h2>
+                <h2 className="section-title">Yönetim Kurulu</h2>
               </div>
             </ScrollReveal>
 
@@ -178,15 +165,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-24 bg-brand-surface-dark border-t border-brand-text/5 px-6">
+        <section className="py-16 md:py-24 bg-brand-surface-dark border-t border-brand-text/5 px-6">
           <ScrollReveal>
             <div className="max-w-6xl mx-auto text-center">
-              <h2 className="text-[10px] font-bold tracking-[0.2em] text-brand-muted/40 uppercase mb-20">İş birlikleri ve Destekçiler</h2>
+              <h2 className="section-title mb-8 md:mb-14">İş birlikleri ve Destekçiler</h2>
 
               <div className="flex flex-wrap justify-center items-end gap-16 md:gap-32">
                 {sponsors.map((sponsor, i) => (
                     <div key={i} className="group cursor-pointer flex flex-col items-center gap-6">
-                      <span className="text-sm md:text-base font-bold text-brand-muted/50 uppercase tracking-widest group-hover:text-brand-text transition-colors duration-500">
+                      <span className="text-sm md:text-base font-bold text-brand-muted uppercase tracking-widest group-hover:text-brand-text transition-colors duration-500">
                         {sponsor.name}
                       </span>
 

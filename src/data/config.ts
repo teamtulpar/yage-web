@@ -1,5 +1,7 @@
 import { SiteConfig, Sponsor } from "../types";
 
+export const siteOrigin = "https://www.gaziyage.org";
+
 export const siteConfig: SiteConfig = {
     contact: {
         email: "yagegazi@gmail.com",

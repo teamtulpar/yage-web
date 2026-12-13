@@ -12,11 +12,11 @@ export function Input({ label, optional, id, className = "", ...props }: InputPr
         <div className="flex flex-col gap-2 w-full">
             <label htmlFor={id} className="text-sm font-medium text-brand-text/90 flex justify-between">
                 <span>{label}</span>
-                {optional && <span className="text-brand-muted/50 font-normal text-xs">(Opsiyonel)</span>}
+                {optional && <span className="text-brand-muted font-normal text-xs">(Opsiyonel)</span>}
             </label>
             <input
                 id={id}
-                className={`w-full bg-brand-surface border border-brand-text/10 rounded-sm px-4 py-3 min-h-[44px] text-base md:text-sm text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors disabled:opacity-50 ${className}`}
+                className={`w-full bg-brand-surface border border-brand-control-border rounded-sm px-4 py-3 min-h-[44px] text-base md:text-sm text-brand-text placeholder:text-brand-muted focus:outline-none focus:border-brand-primary-light focus:ring-1 focus:ring-brand-primary-light transition-colors disabled:opacity-50 ${className}`}
                 {...props}
             />
         </div>
@@ -33,11 +33,11 @@ export function Textarea({ label, optional, id, className = "", ...props }: Text
         <div className="flex flex-col gap-2 w-full">
             <label htmlFor={id} className="text-sm font-medium text-brand-text/90 flex justify-between">
                 <span>{label}</span>
-                {optional && <span className="text-brand-muted/50 font-normal text-xs">(Opsiyonel)</span>}
+                {optional && <span className="text-brand-muted font-normal text-xs">(Opsiyonel)</span>}
             </label>
             <textarea
                 id={id}
-                className={`w-full bg-brand-surface border border-brand-text/10 rounded-sm p-4 text-base md:text-sm text-brand-text placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors disabled:opacity-50 resize-y min-h-[100px] ${className}`}
+                className={`w-full bg-brand-surface border border-brand-control-border rounded-sm p-4 text-base md:text-sm text-brand-text placeholder:text-brand-muted focus:outline-none focus:border-brand-primary-light focus:ring-1 focus:ring-brand-primary-light transition-colors disabled:opacity-50 resize-y min-h-[100px] ${className}`}
                 {...props}
             />
         </div>
@@ -58,7 +58,7 @@ export function Select({ label, options, placeholder, id, className = "", ...pro
             </label>
             <select
                 id={id}
-                className={`w-full bg-brand-surface border border-brand-text/10 rounded-sm px-4 py-3 min-h-[44px] text-base md:text-sm text-brand-text focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors disabled:opacity-50 cursor-pointer ${className}`}
+                className={`w-full bg-brand-surface border border-brand-control-border rounded-sm px-4 py-3 min-h-[44px] text-base md:text-sm text-brand-text focus:outline-none focus:border-brand-primary-light focus:ring-1 focus:ring-brand-primary-light transition-colors disabled:opacity-50 cursor-pointer ${className}`}
                 {...props}
             >
                 {placeholder && <option value="" disabled className="text-brand-muted">{placeholder}</option>}

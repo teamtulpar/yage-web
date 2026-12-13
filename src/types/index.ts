@@ -26,8 +26,9 @@ export interface CommunityEvent {
     title: string;
     summary: string;
     description: string;
-    image: string;
-    gallery?: string[];
+    image: string | null;
+    imagePosition?: string;
+    gallery?: (string | null)[];
     href?: string;
 }
 
@@ -41,6 +42,7 @@ export interface TeamMember {
     email?: string;
     instagram?: string;
     photo?: string;
+    photoPosition?: string;
 }
 
 export interface Sponsor {

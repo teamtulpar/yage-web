@@ -68,6 +68,7 @@ export default function BlueprintGradientMesh({
     let pointer: { x: number; y: number } | undefined;
     let previousTime = 0;
     let animation = 0;
+    let pageVisible = true;
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
@@ -136,11 +137,11 @@ export default function BlueprintGradientMesh({
       cancelAnimationFrame(animation);
       previousTime = 0;
       draw();
-      if (!motion.matches && !document.hidden && showGrid && speed > 0) animation = requestAnimationFrame(tick);
+      if (pageVisible && !motion.matches && !document.hidden && showGrid && speed > 0) animation = requestAnimationFrame(tick);
     };
 
     const movePointer = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+      if (event.pointerType === "touch" || !pageVisible || motion.matches) return;
       const { left, top, right, bottom } = frame.getBoundingClientRect();
       pointer = event.clientX >= left && event.clientX < right && event.clientY >= top && event.clientY < bottom
         ? { x: event.clientX - left, y: event.clientY - top }
@@ -155,6 +156,11 @@ export default function BlueprintGradientMesh({
 
     const observer = new ResizeObserver(resize);
     observer.observe(frame);
+    const pageObserver = new IntersectionObserver(([entry]) => {
+      pageVisible = entry.isIntersecting;
+      updateAnimation();
+    });
+    pageObserver.observe(frame.closest("main") ?? frame);
     resize();
     updateAnimation();
     motion.addEventListener("change", updateAnimation);
@@ -165,6 +171,7 @@ export default function BlueprintGradientMesh({
 
     return () => {
       observer.disconnect();
+      pageObserver.disconnect();
       cancelAnimationFrame(animation);
       motion.removeEventListener("change", updateAnimation);
       document.removeEventListener("visibilitychange", updateAnimation);

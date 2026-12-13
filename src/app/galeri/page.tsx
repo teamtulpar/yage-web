@@ -1,52 +1,40 @@
-import { events } from "../../data/siteData";
+import { legacyGalleryIds } from "@/src/data/gallery";
+import { Images } from "lucide-react";
+import { pageMetadata } from "@/src/lib/page-metadata";
+import { events, showcaseImages } from "../../data/siteData";
 import GalleryViewer, { GalleryPhotoItem } from "../../components/main/GalleryViewer";
 
-export const metadata = {
-    title: "Galeri",
-    description: "YAGE etkinliklerinden ve buluşmalarından kareler.",
-};
+export const metadata = pageMetadata("/galeri", "Galeri", "YAGE etkinliklerinden ve buluşmalarından kareler.");
 
 export default async function GalleryPage({
                                               searchParams,
                                           }: {
-    searchParams: Promise<{ foto?: string }>;
+    searchParams: Promise<{ foto?: string; vitrin?: string; photo?: string }>;
 }) {
-    const { foto } = await searchParams;
-    const n = Number(foto);
+    const { foto, vitrin, photo } = await searchParams;
+    const eventPhotoNumber = Number(foto);
+    const showcasePhotoNumber = Number(vitrin);
 
-    let photoIdCounter = 0;
-    const allGalleryPhotos: GalleryPhotoItem[] = events.flatMap((event) => {
-        const photos: GalleryPhotoItem[] = [];
+    const eventPhotos: GalleryPhotoItem[] = events.flatMap((event) =>
+        [...new Set([event.image, ...(event.gallery ?? [])])].flatMap((src) => src ? [{
+            id: event.slug + "-" + (src.split("/").pop() ?? src).replace(/\.[^.]+$/, ""),
+            src, title: event.title, date: event.date, category: event.category, slug: event.slug,
+            position: src === event.image ? event.imagePosition : undefined,
+        }] : []),
+    );
 
-        if (event.image) {
-            photos.push({
-                id: ++photoIdCounter,
-                src: event.image,
-                title: event.title,
-                date: event.date,
-                category: event.category,
-                slug: event.slug
-            });
-        }
-
-        if (event.gallery && event.gallery.length > 0) {
-            event.gallery.forEach((img) => {
-                photos.push({
-                    id: ++photoIdCounter,
-                    src: img,
-                    title: event.title,
-                    date: event.date,
-                    category: event.category,
-                    slug: event.slug
-                });
-            });
-        }
-
-        return photos;
-    });
-
-    // Yazım hatası (n 1) "n - 1" olarak düzeltildi
-    const initialIndex = Number.isInteger(n) && n >= 1 && n <= allGalleryPhotos.length ? n - 1 : null;
+    const showcasePhotos: GalleryPhotoItem[] = showcaseImages.map((src, index) => ({
+        id: "vitrin-" + (src.split("/").pop() ?? src).replace(/\.[^.]+$/, ""),
+        src,
+        title: `Bizden Kareler · ${index + 1}`,
+        category: "Vitrin",
+    }));
+    const allGalleryPhotos = [...eventPhotos, ...showcasePhotos];
+    const selectedId = photo || legacyGalleryIds[eventPhotoNumber - 1];
+    const initialIndex = Number.isInteger(showcasePhotoNumber) && showcasePhotoNumber >= 1 && showcasePhotoNumber <= showcasePhotos.length
+        ? eventPhotos.length + showcasePhotoNumber - 1
+        : allGalleryPhotos.findIndex(({ id }) => id === selectedId);
+    const openIndex = initialIndex >= 0 ? initialIndex : null;
 
     return (
         <main className="min-h-screen bg-brand-bg text-brand-text">
@@ -57,12 +45,13 @@ export default async function GalleryPage({
             </header>
 
             <div className="w-full pb-24">
-                <div className="max-w-7xl mx-auto px-6 w-full mt-12">
+                <div className="max-w-7xl mx-auto px-6 w-full mt-8 md:mt-12">
                     {allGalleryPhotos.length > 0 ? (
-                        <GalleryViewer photos={allGalleryPhotos} initialIndex={initialIndex} />
+                        <GalleryViewer key={openIndex ?? "grid"} photos={allGalleryPhotos} initialIndex={openIndex} />
                     ) : (
-                        <div className="py-20 text-center border border-brand-text/10 bg-brand-surface rounded-xl flex flex-col items-center justify-center">
-                            <h3 className="text-lg font-semibold text-brand-text mb-2">Henüz fotoğraf yok</h3>
+                        <div className="status-panel rounded-xl">
+                            <span className="status-icon" aria-hidden="true"><Images size={22} /></span>
+                            <h2 className="text-lg font-semibold text-brand-text">Henüz fotoğraf yok</h2>
                             <p className="text-sm text-brand-muted max-w-sm">Galeriye daha sonra tekrar göz atın.</p>
                         </div>
                     )}

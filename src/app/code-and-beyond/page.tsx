@@ -3,18 +3,14 @@ import Image from "next/image";
 import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import BlueprintGradientMesh from "@/src/components/ui/blueprint-gradient-mesh";
 import { LocationMap } from "@/src/components/ui/location-map";
-import { conferenceStart } from "@/src/data/conference";
-import ConferenceCountdown from "./ConferenceCountdown";
-import ConferenceCube from "./ConferenceCube";
-import { rowdies } from "./font";
+import { conferenceTitle as title, conferencePath as path, conferenceDescription as description, conferenceDateLabel, conferenceVenue, conferenceSlogan, conferenceStart, conferenceSchedule as schedule, conferenceSponsors as sponsors } from "@/src/data/conference";
+import ConferenceCountdown from "@/src/components/conference/ConferenceCountdown";
+import ConferenceCube from "@/src/components/conference/ConferenceCube";
 import SpeakerCarousel from "./SpeakerCarousel";
-import styles from "./page.module.css";
+import styles from "@/src/components/conference/page.module.css";
 
-const title = "Code & Beyond";
-const path = "/code-and-beyond";
 const poster = "/images/etkinlikler/code-and-beyond.png";
 const posterSize = { width: 1080, height: 1350 };
-const description = "15 Aralık 2026 Salı, saat 10.00’da Gazi Üniversitesi Teknoloji Fakültesi A Blok 100. Yıl Salonu’nda Code & Beyond konferansı.";
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=Gazi+Üniversitesi+Teknoloji+Fakültesi+A+Blok+100.+Yıl+Salonu";
 
 export const metadata: Metadata = {
@@ -32,49 +28,6 @@ export const metadata: Metadata = {
   },
 };
 
-interface ScheduleEntry {
-  start: string;
-  end: string;
-  label: string;
-  detail?: string;
-  organization?: { name: string; logo: string };
-}
-
-const schedule: ScheduleEntry[] = [
-  { start: "10:00", end: "10:20", label: "Açılış konuşmaları", detail: "Doç. Dr. Adem Tekerek ve Prof. Dr. O. Ayhan Erdem" },
-  {
-    start: "10:30",
-    end: "11:15",
-    label: "1. Oturum",
-    detail: "Önder Demir",
-    organization: { name: "Bilgi Teknolojileri ve İletişim Kurumu", logo: "btk.png" },
-  },
-  {
-    start: "11:30",
-    end: "12:15",
-    label: "2. Oturum",
-    detail: "Çağrı Çelik",
-    organization: { name: "AgeSA", logo: "agesa.png" },
-  },
-  { start: "12:15", end: "13:30", label: "Öğle arası", detail: "Pizza servisi" },
-  {
-    start: "13:35",
-    end: "14:35",
-    label: "3. Oturum",
-    detail: "Talha Günay ve Metehan Uluocak",
-    organization: { name: "ASELSAN", logo: "aselsan-mavi.svg" },
-  },
-  { start: "14:50", end: "15:10", label: "Ödüllü Kahoot ve kapanış" },
-  { start: "15:10", end: "16:30", label: "Fuaye sohbeti" },
-];
-
-const sponsors = [
-  { name: "Cadillac Bilardo Cafe", logo: "cadillac-bilardo", category: "Çekiliş sponsoru" },
-  { name: "Castello", logo: "castello", category: "Çekiliş sponsoru" },
-  { name: "Good Beef Beşevler", logo: "good-beef", category: "Çekiliş sponsoru" },
-  { name: "Pasaport Pizza Bahçelievler", logo: "pasaport-pizza", category: "Fuaye sponsoru" },
-];
-
 export default function CodeAndBeyondPage() {
   return (
     <main className={styles.page}>
@@ -82,16 +35,16 @@ export default function CodeAndBeyondPage() {
       <header className={styles.hero}>
         <div className={`${styles.shell} ${styles.heroInner}`}>
           <div className={styles.intro}>
-            <h1 className={`${rowdies.className} ${styles.title}`}>Code &amp; Beyond</h1>
-            <p className={styles.slogan}>Değişen teknolojiler, yön veren mühendislik!</p>
+            <h1 className={styles.title}>{title}</h1>
+            <p className={styles.slogan}>{conferenceSlogan}</p>
             <div className={styles.facts}>
               <div>
                 <CalendarDays size={20} aria-hidden="true" />
-                <p><time dateTime={conferenceStart}>15 Aralık 2026 Salı · 10.00</time></p>
+                <p><time dateTime={conferenceStart}>{conferenceDateLabel}</time></p>
               </div>
               <div>
                 <MapPin size={20} aria-hidden="true" />
-                <p>Gazi Üniversitesi, Teknoloji Fakültesi<br />A Blok 100. Yıl Salonu</p>
+                <p>{conferenceVenue.university}<br />{conferenceVenue.hall}</p>
               </div>
             </div>
             <ConferenceCountdown />
@@ -132,8 +85,9 @@ export default function CodeAndBeyondPage() {
                   <span>– <time dateTime={end}>{end}</time></span>
                 </div>
                 <div className={styles.scheduleContent}>
-                  <h3>{label}</h3>
-                  {detail && <p>{detail}</p>}
+                  {organization && <p className={styles.sessionLabel}>{label}</p>}
+                  <h3>{organization && detail ? detail : label}</h3>
+                  {detail && !organization && <p>{detail}</p>}
                 </div>
                 {organization && (
                   <div className={styles.sessionLogo}>
@@ -152,7 +106,7 @@ export default function CodeAndBeyondPage() {
 
         <aside className={styles.visit} id="katilim" aria-labelledby="katilim-baslik">
           <h2 id="katilim-baslik">Katılım ve ulaşım</h2>
-          <LocationMap location="A Blok 100. Yıl Salonu" address="Gazi Üniversitesi Teknoloji Fakültesi" mapUrl={mapUrl} />
+          <LocationMap location={conferenceVenue.hall} address={conferenceVenue.university} mapUrl={mapUrl} />
           <p>Kayıt, etkinlik günü salon girişindeki QR kodla yapılacak. Katılım belgeleri daha sonra e-postayla gönderilecek.</p>
         </aside>
       </section>

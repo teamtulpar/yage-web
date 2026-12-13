@@ -4,12 +4,11 @@ export const eventCategories = ["Eğitim", "Gezi", "Panel", "Sosyal", "Yarışma
 export const academicYears = ["Tüm Dönemler", "2026-2027", "2025-2026", "2024-2025"];
 
 export const activities = ["YAZILIM", "EĞİTİMLER", "TEKNİK GEZİLER", "YARIŞMALAR", "PROJELER", "AR-GE"];
-export const technologies = ["Web Geliştirme", "Yapay Zekâ", "Gömülü Sistemler", "Oyun Geliştirme", "Siber Güvenlik", "Veri Bilimi"];
 
 export const showcaseImages = [
     "/images/galeri/foto-1.png",
     "/images/galeri/foto-2.jpg",
-    "/images/galeri/foto-3.jpeg",
+    "/images/etkinlikler/teknopark-ankara.jpeg",
     "/images/galeri/foto-4.jpeg",
     "/images/galeri/foto-5.jpeg"
 ];
@@ -27,11 +26,8 @@ export const events: CommunityEvent[] = [
         summary: "Üç öğrenci topluluğunun iş birliğiyle düzenlediğimiz Gazi DataForge 2026 veri bilimi yarışmasında takımlar, gerçek bir veri seti üzerinde çalışarak veri odaklı çözümler geliştirdi.",
         description: "Gazi Üniversitesi Finansal Teknolojiler, Yazılım Araştırma ve Geliştirme ve Veri Bilimi topluluklarının iş birliğiyle düzenlediğimiz Gazi DataForge 2026, Teknopark Ankara - Nar Kuluçka Merkezi'nde gerçekleştirildi. Gün boyu süren veri bilimi yarışmasında farklı disiplinlerden katılımcılar takımlar oluşturarak kendilerine sunulan veri seti üzerinde çalıştı.\n\nEtkinlik boyunca takımlar, veri setini analiz ederek problem üzerinde çalıştı ve elde ettikleri veriler doğrultusunda çözüm geliştirdi. Açılış konuşmasının ardından veri setinin paylaşılmasıyla başlayan maraton, gün boyunca devam eden çalışma ve değerlendirme sürecinin ardından gerçekleştirilen kapanış programıyla tamamlandı. Katılımcılar bu süreçte veri analizi, problem çözme ve takım çalışması becerilerini uygulamalı olarak kullanma fırsatı buldu.\n\nYarışma sonucunda birinciliği Muhammet Emin Korkut, ikinciliği Rıza Yurtseven ve Mertcan Hırlak'tan oluşan Tulpar takımı, üçüncülüğü ise Selman Sezgin ve Emirhan Çoruh'tan oluşan Overfitters takımı elde etti. Dereceye giren tüm takımları tebrik eder, etkinliğe katılan yarışmacılara ve organizasyonun gerçekleştirilmesine katkı sağlayan Finansal Teknolojiler ve Veri Bilimi topluluklarına teşekkür ederiz.",
         image: "/images/etkinlikler/dataforge.png",
-        gallery: [
-            "/images/etkinlikler/dataforge-1.jpg",
-            "/images/etkinlikler/dataforge-2.jpg",
-            "/images/etkinlikler/dataforge-3.jpg"
-        ]
+        imagePosition: "50% 42%",
+        gallery: [null, null, null]
     },
     {
         id: 23,
@@ -45,10 +41,8 @@ export const events: CommunityEvent[] = [
         summary: "Mount & Blade serisinin geliştiricisi TaleWorlds Entertainment'ı ziyaret ederek profesyonel oyun geliştirme süreçlerini yakından inceledik.",
         description: "Mount & Blade serisinin geliştiricisi TaleWorlds Entertainment'ın Hacettepe Teknokent'teki ofisine teknik bir gezi gerçekleştirdik. Gezi kapsamında profesyonel bir oyun stüdyosunun çalışma ortamını ve oyun geliştirme süreçlerini yakından görme fırsatı bulduk.\n\nZiyaret sırasında TaleWorlds ekibinden profesyonel oyun geliştirme süreçleri ve kullanılan teknolojiler hakkında bilgi aldık. Sektördeki çalışma deneyimlerini ve oyun geliştirme süreçlerine ilişkin tecrübelerini paylaşan ekip üyeleriyle bir araya gelerek merak ettiğimiz konular hakkında sohbet etme fırsatı bulduk.\n\nAyrıca oyun sektöründe kariyer planlayan katılımcılar için sektördeki çalışma ortamını ve profesyonel oyun geliştirme süreçlerini yerinde görmek açısından faydalı bir deneyim oldu.\n\nBizleri ağırlayan ve deneyimlerini paylaşan TaleWorlds Entertainment ekibine teşekkür ederiz.",
         image: "/images/etkinlikler/taleworlds.jpeg",
-        gallery: [
-            "/images/etkinlikler/taleworlds-1.jpg",
-            "/images/etkinlikler/taleworlds-2.jpg"
-        ]
+        imagePosition: "50% 40%",
+        gallery: [null, null]
     },
     {
         id: 22,
@@ -61,7 +55,7 @@ export const events: CommunityEvent[] = [
         title: "Unity Eğitimi",
         summary: "DOTT ve YAGE iş birliğiyle Unity oyun motorunun temelleri ve oyun geliştirme üzerine gerçekleştirdiğimiz üç oturumluk eğitim.",
         description: "DOTT ve YAGE iş birliğiyle, C# eğitiminin devamı olarak düzenlediğimiz Unity Eğitimini tamamladık. Üç oturum boyunca Unity oyun motorunun temel özelliklerini öğrenerek basit bir oyun geliştirme sürecini uygulamalı olarak gerçekleştirdik.\n\nEğitimin ilk oturumunda Unity'nin temel yapısı ve GameObject kullanımı ele alınarak bir Tilemap zemin ve karakter oluşturuldu. İkinci oturumda animasyonlara giriş yapılarak karaktere animasyon ekleme ve animasyonların kullanımı üzerine çalışmalar gerçekleştirildi.\n\nSon oturumda ise Unity Input System kullanılarak karakter kontrolü sağlandı ve karakter hareketleri C# kodlarıyla geliştirildi. Böylece eğitim boyunca oluşturulan temel yapıların bir araya getirilmesiyle basit bir oyun ortaya çıkarıldı.\n\nEğitime katılan tüm katılımcılarımıza teşekkür ederiz.",
-        image: "/images/etkinlikler/unity-egitimi.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -75,7 +69,7 @@ export const events: CommunityEvent[] = [
         title: "Otomotivde Siber Güvenlik: Alp Üneri ile Tea Talk",
         summary: "Otomotiv sektöründe siber güvenlik, dijitalleşmeyle ortaya çıkan tehditler ve kariyer üzerine gerçekleştirdiğimiz Tea Talk.",
         description: "Otomotiv sektöründe araçların giderek daha fazla dijitalleşmesiyle birlikte önem kazanan siber güvenlik konularını ele aldığımız Tea Talk etkinliğimizi gerçekleştirdik.\n\nEtkinlikte otomotiv sektöründeki siber güvenlik riskleri, dijital araçlarla birlikte ortaya çıkabilecek güvenlik açıkları ve bu tehditlere karşı geliştirilen çözümler üzerine konuşuldu. Bununla birlikte, otomotiv siber güvenliği alanında kariyer yapmak isteyen katılımcılar için sektördeki çalışma alanları ve kariyer süreci üzerine de değerlendirmeler yapıldı.\n\nKatılımcılar, sektörden bir isimle doğrudan iletişim kurarak merak ettikleri konular hakkında sorularını yöneltme ve otomotiv siber güvenliği alanına ilişkin bilgi edinme fırsatı buldu.",
-        image: "/images/etkinlikler/alp-uneri.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -103,7 +97,7 @@ export const events: CommunityEvent[] = [
         title: "Solidworks Eğitimi",
         summary: "YAGE ve TMT iş birliğiyle düzenlediğimiz, temel SolidWorks tasarım ve modelleme eğitimi.",
         description: "YAGE ve TMT iş birliğiyle gerçekleştirdiğimiz SolidWorks Eğitiminde, bilgisayar destekli tasarım süreçlerine yönelik temel çalışmalar gerçekleştirdik.\n\nEğitim kapsamında SolidWorks kullanılarak parça tasarımı, montaj ve teknik resim süreçleri üzerine uygulamalar yapıldı. Katılımcılar, üç boyutlu modelleme ve tasarım süreçlerini uygulamalı olarak deneyimleme fırsatı buldu.",
-        image: "/images/etkinlikler/solidworks-egitimi.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -131,7 +125,7 @@ export const events: CommunityEvent[] = [
         title: "C Programlama Eğitimi",
         summary: "Algoritma kurma, C dilinin temel yapıları ve problem çözme üzerine gerçekleştirdiğimiz C programlama eğitimi.",
         description: "YAGE ve TMT ortaklığında düzenlediğimiz C Programlama Eğitimini tamamladık. Eğitim kapsamında algoritma kurma mantığından başlayarak C dilinin temel yapı taşları, döngüler, fonksiyonlar ve problem çözme teknikleri üzerinde durduk.\n\nEğitim sürecinde katılımcılar, C programlama dilinin temel yapılarını öğrenmenin yanı sıra algoritmik düşünme ve problem çözme becerilerini geliştirmeye yönelik çalışmalar gerçekleştirdi. Böylece yazılım geliştirme süreçlerinde ihtiyaç duyulan temel programlama becerileri üzerine bir altyapı oluşturuldu.\n\nEğitime gösterdikleri ilgi için tüm katılımcılarımıza ve değerli katkılarından dolayı eğitmenimiz Kerem Aykut'a teşekkür ederiz.",
-        image: "/images/etkinlikler/c-egitimi.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -229,7 +223,7 @@ export const events: CommunityEvent[] = [
         title: "Linux Eğitimi",
         summary: "YAGE ve GaziCyber CTF iş birliğiyle düzenlediğimiz dört günlük Linux eğitimi.",
         description: "YAGE ve GaziCyber CTF iş birliğiyle düzenlediğimiz Linux 101 eğitimi, dört oturum boyunca yüz yüze gerçekleştirildi. Eğitimde Linux işletim sisteminin temelleri üzerine çalışmalar yaparak katılımcıların Linux ve siber güvenlik alanlarına yönelik temel bir altyapı edinmeleri hedeflendi.\n\nEğitimin ilk oturumunda katılımcıların sanal makine kurulumları gerçekleştirildi. Sonraki oturumlarda ise Linux ortamında çalışmaya yönelik eğitim ve uygulamalarla devam edildi.\n\nDört günlük eğitim süreci boyunca katılım sağlayan tüm üyelerimize ve iş birliği için GaziCyber CTF ekibine teşekkür ederiz.",
-        image: "/images/etkinlikler/linux-egitimi.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -244,6 +238,7 @@ export const events: CommunityEvent[] = [
         summary: "Teknopark Ankara'da girişimcilik ekosistemini ve farklı teknoloji girişimlerinin çalışmalarını yakından inceledik.",
         description: "Girişimcilik ve teknoloji ekosistemini yakından tanımak amacıyla Teknopark Ankara'yı ziyaret ettik. Gezi kapsamında iki farklı start-up'ın sunumlarına katılarak geliştirdikleri projeler hakkında bilgi edinme ve çalışmalarını yakından inceleme fırsatı bulduk.\n\nZiyaret sırasında Kaptın Kaptın şirketinin kurucusu Ayşe Secde Gençler ile de bir araya geldik. Kendisi girişimcilik yolculuğunu ve üzerinde çalıştıkları projeleri bizlerle paylaşarak girişimcilik sürecine dair deneyimlerini aktardı.\n\nProgram kapsamında gerçekleştirdiğimiz kampüs turunda ise Teknopark Ankara'daki çalışma ortamlarını, Ar-Ge süreçlerini ve teknopark kültürünü yakından gözlemledik. Böylece teknoloji girişimlerinin çalışma ortamını ve girişimcilik ekosistemini yerinde görme fırsatı bulduk.\n\nEtkinliğimize katkı sağlayan ve deneyimlerini bizlerle paylaşan tüm katılımcılara teşekkür ederiz.",
         image: "/images/etkinlikler/teknopark-ankara.jpeg",
+        imagePosition: "50% 44%",
         gallery: []
     },
     {
@@ -299,7 +294,7 @@ export const events: CommunityEvent[] = [
         title: "Tanışma Etkinliği",
         summary: "Yeni dönemde aramıza katılan üyelerimizle tanışma toplantısı gerçekleştirdik.",
         description: "Topluluğumuza yeni katılan üyelerimizle tanışmak ve önümüzdeki dönemin planlarını paylaşmak üzere tanışma etkinliğimizi gerçekleştirdik.",
-        image: "/images/etkinlikler/tanisma-etkinligi-2025.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -313,7 +308,7 @@ export const events: CommunityEvent[] = [
         title: "Yönetim Kurulu Toplantısı",
         summary: "Yeni akademik yılın ilk yönetim kurulu toplantısında dönemin hedeflerini belirledik.",
         description: "Yeni akademik yılın ilk yönetim kurulu toplantısını gerçekleştirdik. Dönem boyunca yapılması planlanan etkinlikler, eğitimler ve proje hedefleri üzerine fikir alışverişinde bulunduk.",
-        image: "/images/etkinlikler/yonetim-kurulu-toplantisi-2025.jpg",
+        image: null,
         gallery: []
     },
     {
@@ -355,7 +350,7 @@ export const events: CommunityEvent[] = [
         title: "Tanışma Etkinliği",
         summary: "Topluluğumuzun ilk tanışma etkinliğinde amaçlarımızı ve hedeflerimizi paylaştık.",
         description: "Kuruluşumuzun ardından gerçekleştirdiğimiz ilk tanışma etkinliğinde yeni üyelerimizle bir araya geldik.",
-        image: "/images/etkinlikler/tanisma-etkinligi-2024.jpg",
+        image: null,
         gallery: []
     }
 ];

@@ -3,6 +3,10 @@
   margin-inline: auto;
 }
 
+.mobileSelector {
+  display: none;
+}
+
 .stage {
   min-height: 23rem;
 }
@@ -10,11 +14,14 @@
 .slide {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "portrait panel timeline" "portrait actions timeline" "portrait session timeline";
+  row-gap: .75rem;
   align-items: start;
-  gap: clamp(.85rem, 2.8vw, 2rem);
+  column-gap: clamp(.85rem, 2.8vw, 2rem);
 }
 
 .portrait {
+  grid-area: portrait;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -30,6 +37,8 @@
   font-weight: 800;
 }
 
+.portraitImage { position: absolute; inset: 0; }
+
 .portrait img {
   object-fit: cover;
   object-position: center 24%;
@@ -39,11 +48,13 @@
   object-position: center bottom;
 }
 
-.profileDetails {
-  min-width: 0;
-}
+.profileActions { grid-area: actions; min-width: 0; }
+.session { grid-area: session; }
+.session a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 
 .panel {
+  grid-area: panel;
+  min-width: 0;
   position: relative;
   z-index: 1;
   margin-block-start: 1.5rem;
@@ -76,6 +87,7 @@
 }
 
 .timeline {
+  grid-area: timeline;
   align-self: stretch;
   padding-top: .65rem;
 }
@@ -166,16 +178,11 @@
   background: var(--surface-hover);
 }
 
-.autoplay {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-
 .dots button {
   display: grid;
   place-items: center;
-  width: 1.4rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 1rem;
 }
 
@@ -195,20 +202,44 @@
 @media (max-width: 54rem) {
   .slide {
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  }
-
-  .timeline {
-    grid-column: 2;
+    grid-template-areas: "portrait panel" "portrait actions" "portrait session" ". timeline";
   }
 }
 
 @media (max-width: 39rem) {
+  .dots { display: none; }
+  .mobileSelector {
+    display: grid;
+    gap: .4rem;
+    width: min(100%, 25rem);
+    margin: 0 auto .7rem;
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .mobileSelector select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--card-border);
+    border-radius: .45rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .mobileSelector select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .stage {
     min-height: auto;
   }
 
   .slide {
     grid-template-columns: 1fr;
+    grid-template-areas: "actions" "portrait" "panel" "session" "timeline";
     width: min(100%, 25rem);
     margin-inline: auto;
     gap: 1.5rem;
@@ -220,12 +251,19 @@
     justify-self: center;
   }
 
+  .profileActions {
+    text-align: start;
+  }
+
+  .profileActions details {
+    margin-top: 0;
+  }
+
   .panel {
     margin: 0;
   }
 
   .timeline {
-    grid-column: 1;
     padding-inline: .5rem;
     text-align: left;
   }

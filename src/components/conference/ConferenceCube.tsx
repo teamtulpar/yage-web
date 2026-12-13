@@ -1,5 +1,5 @@
 import EZPZTypeCube from "@/src/components/ui/ezpz-type-cube";
-import { rowdies } from "./font";
+import "@fontsource/rowdies/latin-700.css";
 
 export default function ConferenceCube() {
   return (
@@ -10,7 +10,7 @@ export default function ConferenceCube() {
       topColor="#d3ecff"
       leftColor="#72acd7"
       rightColor="#9edaff"
-      fontFamily={rowdies.style.fontFamily}
+      fontFamily="Rowdies, sans-serif"
       decorative
     />
   );
