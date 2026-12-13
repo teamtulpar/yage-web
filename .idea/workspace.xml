@@ -1,20 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="23a9c80f-c04b-4ada-aea5-ae6b6b1fb132" name="Changes" comment="feat: update codeandbeyond page">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/etkinlikler/[slug]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/etkinlikler/[slug]/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/galeri/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/galeri/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/sitemap.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/sitemap.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/conference/page.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/conference/page.module.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/main/EventCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/EventCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/main/FeaturedEventCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/main/FeaturedEventCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.module.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/profile-card-testimonial-carousel.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/conference.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/conference.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/events.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/events.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/index.ts" afterDir="false" />
+    <list default="true" id="23a9c80f-c04b-4ada-aea5-ae6b6b1fb132" name="Changes" comment="commit">
+      <change beforePath="$PROJECT_DIR$/src/app/api/conference-questions/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/conference-questions/route.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/site.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/site.test.mjs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -117,7 +105,7 @@
       <workItem from="1792437169093" duration="44000" />
       <workItem from="1796930990341" duration="855000" />
       <workItem from="1797098837396" duration="11569000" />
-      <workItem from="1797157843147" duration="1145000" />
+      <workItem from="1797157843147" duration="1603000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -263,7 +251,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797105977570</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="commit">
+      <option name="closed" value="true" />
+      <created>1797159367524</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1797159367524</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -276,10 +272,10 @@
     <MESSAGE value="feat(architecture): setup subdomain" />
     <MESSAGE value="fix(navbar): subdomain button" />
     <MESSAGE value="fix(katil): text" />
-    <MESSAGE value="commit" />
     <MESSAGE value="QR Code" />
     <MESSAGE value="feat: add codeandbeyond page" />
     <MESSAGE value="feat: update codeandbeyond page" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update codeandbeyond page" />
+    <MESSAGE value="commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit" />
   </component>
 </project>
