@@ -6,6 +6,7 @@ import { test } from "node:test";
 import ts from "typescript";
 
 const require = createRequire(import.meta.url);
+const { NextRequest } = require("next/server");
 
 function loadSource(path, mocks = {}) {
   const modules = new Map();
@@ -27,7 +28,7 @@ function loadSource(path, mocks = {}) {
   return load(resolve(path));
 }
 
-const json = (data, headers = {}) => new Request("http://localhost/api/form", {
+const json = (data, headers = {}) => new NextRequest("http://localhost/api/form", {
   method: "POST",
   headers: { "Content-Type": "application/json", ...headers },
   body: JSON.stringify(data),
@@ -87,11 +88,30 @@ test("three public forms only send validated rows to the expected mock sheets", 
 
   assert.equal((await join(json(applicant))).status, 200);
   assert.equal((await contact(json({ name: "Deneme Kişisi", email: "test@example.org", subject: "genel", message: "Merhaba" }))).status, 200);
-  assert.equal((await question(json({ speakerId: "onder-demir", question: "  Bir soru  " }))).status, 200);
+  const firstQuestion = await question(json({ speakerId: "onder-demir", question: "  Bir soru  " }));
+  assert.equal(firstQuestion.status, 200);
   assert.deepEqual(rows.map(({ range, row }) => [range, row.length]), [
     ["Başvurular!A:M", 12], ["İletişim!A:E", 4], ["'Code Beyond Soruları'!A:D", 3],
   ]);
-  assert.deepEqual(rows[2].row, ["10.30", "Önder Demir", "Bir soru"]);
+  const browserCode = rows[2].row[2];
+  assert.deepEqual(rows[2].row, ["Önder Demir", "Bir soru", browserCode]);
+  assert.match(browserCode, /^CB-[0-9A-F]{16}$/);
+  const cookie = firstQuestion.headers.get("Set-Cookie");
+  assert.match(cookie, /^yage-conference-browser=CB-[0-9A-F]{16}; Path=\/api\/conference-questions; Max-Age=2592000; HttpOnly; SameSite=Lax/);
+  assert.equal(cookie.split(";")[0], `yage-conference-browser=${browserCode}`);
+
+  const followUp = await question(json({ speakerId: "talha-gunay", question: "İkinci soru" }, { Cookie: cookie.split(";")[0] }));
+  assert.equal(followUp.status, 200);
+  assert.equal(followUp.headers.get("Set-Cookie"), null);
+  assert.deepEqual(rows[3].row, ["Talha Günay", "İkinci soru", browserCode]);
+
+  const otherBrowser = await question(json({ speakerId: "onder-demir", question: "Başka soru" }));
+  assert.equal(otherBrowser.status, 200);
+  assert.notEqual(rows[4].row[2], browserCode);
+
+  const invalidCookie = await question(json({ speakerId: "onder-demir", question: "Yeni soru" }, { Cookie: "yage-conference-browser=gecersiz" }));
+  assert.equal(invalidCookie.status, 200);
+  assert.match(rows[5].row[2], /^CB-[0-9A-F]{16}$/);
 });
 
 test("event slugs are unique, dates are valid and referenced assets exist", () => {
